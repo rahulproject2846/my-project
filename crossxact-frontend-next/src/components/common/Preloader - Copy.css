@@ -1,0 +1,78 @@
+/* src/components/common/Preloader.css */
+
+.preloader {
+  position: fixed;
+  inset: 0; /* top, right, bottom, left সব 0 */
+  background-color: var(--bg-primary);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* এই ট্রানজিশনটি плавভাবে অদৃশ্য হওয়ার জন্য অপরিহার্য */
+  transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+}
+
+.preloader.loaded {
+  opacity: 0;
+  visibility: hidden; /* অদৃশ্য হওয়ার পর যেন ক্লিক করা না যায় */
+}
+
+.preloader-content {
+  text-align: center;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.preloader-logo {
+  font-family: var(--font-heading);
+  font-size: 5rem; /* 80px */
+  font-weight: 700;
+  color: var(--accent-primary);
+  
+  /* লোগোর জন্য পালস অ্যানিমেশন */
+  animation: pulse 2s infinite ease-in-out;
+
+  /* লোড হওয়ার পর লোগোটি ছোট হয়ে যাবে */
+  transition: transform 0.8s ease-in-out;
+}
+
+/* যখন preloader 'loaded' ক্লাস পাবে, তখন লোগোটি ছোট হবে */
+.preloader.loaded .preloader-logo {
+    transform: scale(0.5);
+}
+
+/* পালস অ্যানিমেশনের জন্য Keyframes */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    text-shadow: 0 0 10px var(--accent-primary);
+  }
+  50% {
+    transform: scale(1.1);
+    text-shadow: 0 0 25px var(--accent-primary);
+  }
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 10px var(--accent-primary);
+  }
+}
+
+/* আপনি চাইলে একটি স্পিনিং বর্ডারও যোগ করতে পারেন */
+.preloader-content::before {
+    content: '';
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border: 3px solid var(--border-glass);
+    border-top-color: var(--accent-primary);
+    border-radius: 50%;
+    animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

@@ -1,0 +1,122 @@
+/* =================================================================
+   Profile Layout CSS (Final Horizon Hub Design)
+   ================================================================= */
+
+/* --- ১. মূল লেআউট এবং ব্যাকগ্রাউন্ড --- */
+.profile-layout-background {
+    background-color: #F7F7F9;
+    padding: 40px 0;
+    min-height: 100vh;
+}
+body[data-theme="dark"] .profile-layout-background {
+    background-color: transparent;
+}
+
+.profile-hub-container {
+    column-rule: var(--accent-primary);
+}
+
+/* --- ২. নতুন প্রোফাইল হেডার --- */
+.profile-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    margin-bottom: 24px;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+}
+body[data-theme="dark"] .profile-page-header {
+    /*background: var(--surface-glass);*/
+    background: transparent;
+    border-color: var(--border-glass);
+}
+.user-greeting {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.user-greeting .ant-typography {
+    margin: 0 !important;
+    line-height: 1.2;
+}
+.user-meta-details {
+    display: flex;
+    gap: 32px;
+}
+.meta-item {
+    display: flex;
+    flex-direction: column;
+}
+.meta-item .ant-typography-secondary {
+    font-size: 0.8rem;
+}
+.meta-item .ant-typography-strong {
+    font-family: var(--font-mono);
+}
+
+/* --- ৩. নতুন অনুভূমিক নেভিগেশন বার --- */
+.profile-nav-bar {
+    background: transparent;
+   /*  border: 1px solid #E5E7EB;*/
+    border-radius: 12px;
+    padding: 8px;
+   /* margin-bottom: 32px;*/
+   width: 50%;
+}
+body[data-theme="dark"] .profile-nav-bar {
+    background: transparent;
+    border-color: transparent;
+}
+.profile-nav-menu.ant-menu {
+    border-bottom: none !important;
+    background: transparent !important;
+    justify-content: center; /* লিঙ্কগুলোকে মাঝখানে আনা */
+}
+.profile-nav-menu .ant-menu-item {
+    border-radius: 8px !important;
+    font-weight: 500;
+}
+.profile-nav-menu .ant-menu-item-selected {
+    background-color: #EBF5FF !important;
+    color: var(--accent-primary) !important;
+}
+body[data-theme="dark"] .profile-nav-menu .ant-menu-item-selected {
+    background-color: rgba(var(--accent-primary-rgb), 0.1) !important;
+    color: var(--accent-primary) !important;
+}
+.profile-nav-menu .ant-menu-ink-bar {
+    display: none !important; /* নিচের নীল লাইনটি সরানো হলো */
+}
+
+/* --- ৪. কন্টেন্ট এলাকা --- */
+.profile-content-area {
+    /* এখানে কন্টেন্টের জন্য নির্দিষ্ট স্টাইল যোগ করা যেতে পারে */
+}
+
+
+/* --- ৫. রেসপন্সিভ স্টাইল --- */
+@media (max-width: 992px) {
+    .profile-page-header {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 24px;
+    }
+    .user-meta-details {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .user-meta-details{
+        display: none !important;
+    }
+}
+@media (max-width: 768px) {
+    .profile-nav-menu.ant-menu {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .profile-nav-menu .ant-menu-item {
+        text-align: center;
+    }
+}

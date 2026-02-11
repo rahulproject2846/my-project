@@ -1,0 +1,343 @@
+/* =================================================================
+   Profile Overview Page CSS (The Final Polished Dashboard)
+   ================================================================= */
+
+/* --- হেডার --- */
+.overview-header-v2 {
+    display: flex; align-items: center; gap: 16px;
+    padding: 24px; margin-bottom: 32px;
+    background: transparent; border: 1px solid #E5E7EB; border-radius: 16px;
+}
+body[data-theme="dark"] .overview-header-v2 {
+    /*background: var(--surface-glass);*/ border-color: var(--border-glass);
+    background: transparent;
+}
+.header-user-info { margin-right: auto; }
+.header-details-grid { display: flex; gap: 32px; }
+.header-stat { display: flex; flex-direction: column; }
+.header-stat .ant-typography-secondary { font-size: 0.9rem; }
+.header-stat .ant-typography-strong { font-family: var(--font-mono); }
+
+/* --- নতুন এবং চূড়ান্ত ড্যাশবোর্ড গ্রিড --- */
+.overview-dashboard-grid-v4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* দুটি সমান কলাম */
+    gap: 24px;
+    align-items: flex-start; /* কলামগুলোকে উপরে অ্যালাইন করা */
+}
+
+.dashboard-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* --- সাধারণ কার্ড স্টাইল --- */
+.dashboard-card-v2 {
+    background: transparent; border: 1px solid #E5E7EB; border-radius: 16px;
+    padding: 24px; display: flex; flex-direction: column;
+    height: 100%; /* কলামের মধ্যে কার্ডগুলোকে সমান উচ্চতা দেওয়ার জন্য */
+}
+body[data-theme="dark"] .dashboard-card-v2 {
+    /*background: var(--surface-glass);*/ background: transparent; border-color: var(--border-glass);
+}
+.dashboard-card-v2 .card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 24px;
+}
+.dashboard-card-v2 .card-header .ant-typography { margin: 0 !important; }
+.dashboard-card-v2 .card-header a { font-size: 1rem; font-weight: 500; }
+
+
+/* --- নির্দিষ্ট কার্ডের স্টাইল --- */
+
+/* সেকশন ১: ভেরিফিকেশন কার্ড */
+.verification-card-v2 { text-align: center; }
+.verification-icon {
+    font-size: 4rem; color: var(--accent-primary); margin: 24px 0;
+    display: flex;
+    flex-direction: column;
+}
+body[data-theme="dark"] .verification-icon { color: var(--accent-primary); }
+.verification-buttons { display: flex; gap: 12px; margin-top: auto; } /* বাটন নিচে রাখার জন্য */
+.verification-buttons .ant-btn { flex: 1; }
+
+/* সেকশন ২: সিকিউরিটি কার্ড */
+.security-items-grid-v2 {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+}
+.security-item { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
+.security-item .ant-btn { margin-left: auto; }
+
+/* সেকশন ৩ এবং নতুন ট্রানজেকশন কার্ড */
+.recent-activity-list-card .ant-list-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0 !important; border-bottom: 1px solid #f0f0f0 !important;
+}
+body[data-theme="dark"] .recent-activity-list-card .ant-list-item { border-color: var(--border-glass) !important; }
+.recent-activity-list-card .ant-list-item:last-child { border: none !important; }
+
+/* নতুন: Recent Transactions কার্ডকে লম্বা করা */
+.recent-activity-list-card.tall-card {
+    flex-grow: 1; /* কলামের বাকি জায়গা পূরণ করবে */
+}
+.tx-list-item-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* সেকশন ৬: ভাউচার */
+.voucher-card-v2 .ant-list-header { font-weight: 600; }
+.voucher-card-v2 .ant-list-item { justify-content: space-between; }
+.voucher-input-group { display: flex; margin-top: 16px; }
+.voucher-input-group .ant-input { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.voucher-input-group .ant-btn { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+
+/* সেকশন ৫: Learn Card */
+.learn-card-v2 {
+    justify-content: flex-end; /* কন্টেন্ট নিচে রাখার জন্য */
+    background: linear-gradient(135deg, #00a5a0, #00f0e0);
+    min-height: 180px; /* একটি নির্দিষ্ট উচ্চতা দেওয়া হলো */
+}
+body[data-theme="dark"] /*.learn-card-v2 { background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary)); }*/
+.learn-card-v2 .ant-typography { color: white !important; }
+
+/* --- রেসপন্সিভ স্টাইল --- */
+@media (max-width: 1200px) {
+    .overview-dashboard-grid-v4 {
+        grid-template-columns: 1fr; /* একটি কলামে পরিণত হবে */
+    }
+}
+@media (max-width: 768px) {
+    .header-details-grid { display: none; }
+    .security-items-grid-v2 { grid-template-columns: 1fr; }
+}
+
+/* =================================================================
+   Dark Theme Fixes for Voucher Card
+   ================================================================= */
+
+body[data-theme="dark"] .voucher-card-v2 {
+    /* লিস্টের আইটেমগুলোর বর্ডার ডার্ক থিমের উপযোগী করা */
+    --antd-wave-shadow-color: var(--accent-primary);
+}
+
+body[data-theme="dark"] .voucher-card-v2 .ant-list-item {
+    border-color: var(--border-glass) !important;
+}
+
+/* --- ইনপুট গ্রুপ --- */
+body[data-theme="dark"] .voucher-input-group .ant-input {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--border-glass);
+    color: var(--text-primary-dark, #e0e0e0);
+}
+
+body[data-theme="dark"] .voucher-input-group .ant-input::placeholder {
+    color: var(--text-secondary-dark, #888);
+}
+
+/* --- Apply বাটন --- */
+body[data-theme="dark"] .voucher-input-group .ant-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--border-glass);
+    color: var(--text-primary-dark, #e0e0e0);
+}
+
+body[data-theme="dark"] .voucher-input-group .ant-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+/* --- সতর্কবার্তা (Alert) --- */
+body[data-theme="dark"] .voucher-card-v2 .ant-alert-warning {
+    background-color: rgba(250, 173, 20, 0.1); /* হলুদের একটি ডার্ক শেড */
+    border: 1px solid rgba(250, 173, 20, 0.3);
+}
+
+body[data-theme="dark"] .voucher-card-v2 .ant-alert-warning .ant-alert-icon {
+    color: #FFC53D;
+}
+
+body[data-theme="dark"] .voucher-card-v2 .ant-alert-warning .ant-alert-message {
+    color: #FFD666;
+}
+
+/* =================================================================
+   Animated "Learn Crypto" Card Redesign
+   ================================================================= */
+
+/* --- নতুন বেস স্টাইল --- */
+.animated-learn-card {
+    position: relative; /* অ্যানিমেটেড আকারের পজিশনিং এর জন্য */
+    overflow: hidden; /* ভেতরের অ্যানিমেশন যেন কার্ডের বাইরে না যায় */
+    /*background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);*/
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    justify-content: flex-end; /* কন্টেন্ট নিচে রাখার জন্য */
+}
+/*
+body[data-theme="dark"] .animated-learn-card {
+    background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));
+}*/
+
+.animated-learn-card .card-content-wrapper {
+    position: relative;
+    z-index: 2; /* অ্যানিমেটেড আকারের উপরে থাকবে */
+}
+
+.animated-learn-card .ant-typography {
+    color: white !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* --- হোভার ইফেক্ট --- 
+.animated-learn-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.1);
+}*/
+
+/* --- ভাসমান অ্যানিমেটেড আকার --- */
+.animated-shape {
+    position: absolute;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    animation: float-animation 15s infinite ease-in-out alternate;
+    z-index: 1;
+}
+
+.animated-shape.shape-1 {
+    width: 150px;
+    height: 150px;
+    top: -40px;
+    left: -40px;
+    transform: rotate(45deg);
+    animation-duration: 20s;
+}
+
+.animated-shape.shape-2 {
+    width: 80px;
+    height: 80px;
+    bottom: 0px;
+    right: 40px;
+    animation-duration: 12s;
+    animation-delay: -5s; /* অ্যানিমেশন ভিন্ন সময়ে শুরু করার জন্য */
+}
+
+.animated-shape.shape-3 {
+    width: 50px;
+    height: 50px;
+    top: 30%;
+    right: 125px;
+    border-radius: 50%;
+    animation-duration: 18s;
+    animation-delay: -10s;
+}
+
+/* --- অ্যানিমেশন কি-ফ্রেম --- */
+@keyframes float-animation {
+    from {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    to {
+        transform: translateY(20px) rotate(90deg) scale(1.2);
+    }
+}
+
+/* =================================================================
+   Voucher Card - Active Vouchers List Item Style
+   ================================================================= */
+
+/* --- বেস লেআউট এবং গ্যাপ --- */
+.voucher-card-v2 .ant-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px; /* টেক্সট এবং বাটনের মধ্যে গ্যাপ */
+}
+
+/* --- টেক্সটের রং --- */
+/* লাইট থিম (ডিফল্ট) */
+.voucher-card-v2 .ant-list-item .ant-typography {
+    color: var(--text-primary, #333);
+}
+
+/* ডার্ক থিম */
+body[data-theme="dark"] .voucher-card-v2 .ant-list-item .ant-typography {
+    color: var(--accent-primary) !important;
+}
+
+/* --- "Redeem" বাটনের নতুন ডিজাইন --- */
+.voucher-card-v2 .ant-list-item .ant-btn-primary {
+    background: linear-gradient(135deg, var(--accent-primary, #6A5ACD), var(--accent-secondary, #8A2BE2));
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.voucher-card-v2 .ant-list-item .ant-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* ডার্ক থিমে বাটনের টেক্সটের রং */
+body[data-theme="dark"] .voucher-card-v2 .ant-list-item .ant-btn-primary span {
+    color: var(--accent-primary) !important;
+}
+
+/* =================================================================
+   Verification Card Button Redesign (Neon-Glow Effect)
+   ================================================================= */
+
+/* --- বাটনের সাধারণ বেস স্টাইল --- */
+.verification-card-v2 .verification-buttons .ant-btn {
+    border-radius: 12px; /* আরও গোলাকার করার জন্য */
+    font-weight: 600;
+    height: 48px; /* বাটন লম্বা করার জন্য */
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+/* --- Primary Button ("Individual Verification") --- */
+.verification-card-v2 .verification-buttons .ant-btn-primary {
+    background: #29d9d5; /* উজ্জ্বল সায়ান রং */
+    color: #003344; /* কনট্রাস্টের জন্য ডার্ক টেক্সট */
+    border-color: #29d9d5;
+    box-shadow: 0 0 8px rgba(41, 217, 213, 0.6), 
+                0 0 16px rgba(41, 217, 213, 0.4);
+}
+
+.verification-card-v2 .verification-buttons .ant-btn-primary:hover {
+    background: #50e3e0;
+    color: #003344;
+    transform: translateY(-2px);
+    box-shadow: 0 0 12px rgba(41, 217, 213, 0.8), 
+                0 0 24px rgba(41, 217, 213, 0.6);
+}
+
+
+/* --- Default Button ("Corporate Verification") --- */
+/* লাইট থিম */
+.verification-card-v2 .verification-buttons .ant-btn-default {
+    background: #f0f2f5;
+    border-color: #d9d9d9;
+    color: #555;
+}
+.verification-card-v2 .verification-buttons .ant-btn-default:hover {
+    border-color: #29d9d5;
+    color: #29d9d5;
+}
+
+/* ডার্ক থিম */
+body[data-theme="dark"] .verification-card-v2 .verification-buttons .ant-btn-default {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--border-glass, #444);
+    color: var(--text-secondary-dark, #aaa);
+}
+
+body[data-theme="dark"] .verification-card-v2 .verification-buttons .ant-btn-default:hover {
+    border-color: #29d9d5;
+    color: #29d9d5;
+    box-shadow: 0 0 8px rgba(41, 217, 213, 0.4);
+}

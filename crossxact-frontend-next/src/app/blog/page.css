@@ -1,0 +1,107 @@
+/* =================================================================
+   Blog Page CSS (The Crystal Chronicle)
+   ================================================================= */
+
+/* --- ১. হিরো সেকশন --- */
+.blog-hero { text-align: center; padding: 80px 0; }
+.blog-hero-title { font-size: clamp(2.5rem, 6vw, 4rem) !important; font-weight: 700 !important; margin-bottom: 24px !important; }
+.blog-hero-subtitle { font-size: 1.2rem !important; color: var(--text-secondary) !important; max-width: 800px; margin: 0 auto !important; line-height: 1.7; }
+
+/* --- ২. ট্যাব ফিল্টার --- */
+.blog-filter-tabs {
+    display: flex; justify-content: center; gap: 16px;
+    margin-bottom: 56px;
+}
+.filter-tab {
+    background: var(--surface-glass);
+    border: 1px solid var(--border-glass);
+    color: var(--text-secondary);
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.filter-tab:hover {
+    color: var(--text-primary);
+    border-color: var(--accent-primary);
+}
+.filter-tab.active {
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+    border-color: var(--accent-primary);
+    box-shadow: 0 5px 15px rgba(var(--accent-primary-rgb), 0.3);
+}
+
+/* --- ৩. পোস্ট গ্রিড এবং কার্ড --- */
+.blog-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+}
+.blog-post-card {
+    background: var(--surface-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+.blog-post-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-primary);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.card-image-placeholder {
+    width: 100%; aspect-ratio: 16 / 10;
+    display: grid; place-items: center;
+    background: rgba(0,0,0,0.2);
+    color: var(--text-secondary); font-family: var(--font-mono);
+}
+.card-content { padding: 24px; }
+.post-category { color: var(--accent-primary) !important; font-weight: 600; margin-bottom: 8px !important; }
+.post-title a { color: var(--text-primary) !important; text-decoration: none; transition: color 0.3s ease; }
+.post-title a:hover { color: var(--accent-primary) !important; }
+.post-summary { color: var(--text-secondary) !important; margin-bottom: 24px !important; }
+.post-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; color: var(--text-secondary); }
+.read-more-link { color: var(--accent-primary); font-weight: 600; }
+
+/* --- ৪. পেজিনেশন --- */
+.blog-pagination {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 56px;
+    border-top: 1px solid var(--border-glass);
+    padding-top: 32px;
+}
+.blog-pagination .ant-btn {
+    background: var(--surface-glass); border-color: var(--border-glass);
+    color: var(--text-primary);
+}
+.blog-pagination .ant-btn:not([disabled]):hover {
+    border-color: var(--accent-primary); color: var(--accent-primary);
+}
+.page-indicator { font-family: var(--font-mono); color: var(--text-secondary); }
+
+/* --- ৫. সম্পর্কিত পোস্ট --- */
+.related-posts-section { margin-top: var(--spacing-xxl); }
+.related-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+}
+.related-post-card {
+    display: flex; gap: 16px; align-items: center;
+    background: var(--surface-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 0.3s ease;
+}
+.related-post-card:hover {
+    transform: translateY(-5px); border-color: var(--accent-primary);
+}
+.related-image-placeholder {
+    width: 80px; height: 80px; flex-shrink: 0;
+    border-radius: 8px; background: rgba(0,0,0,0.2);
+}
+.related-category { font-size: 0.8rem; color: var(--accent-primary) !important; margin-bottom: 4px !important; }
+.related-title a { color: var(--text-primary) !important; font-weight: 600; text-decoration: none; line-height: 1.3; }

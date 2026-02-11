@@ -1,0 +1,236 @@
+/* =================================================================
+   TestimonialsSection.css (v8.1 - Final Merged Version)
+   ================================================================= */
+
+/* --- ১. মূল সেকশন এবং মাস্কিং --- */
+.testimonials-section {
+    position: relative;
+    overflow: hidden;
+    padding: var(--spacing-xxl) 0;
+}
+
+.celestial-carousel-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* "Fade to Edge" মাস্কিং */
+.celestial-carousel-wrapper::before,
+.celestial-carousel-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 20%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.celestial-carousel-wrapper::before {
+    left: 0;
+   /* background: linear-gradient(to right, var(--bg-primary) 20%, transparent 100%);*/
+}
+
+.celestial-carousel-wrapper::after {
+    right: 0;
+    /*background: linear-gradient(to left, var(--bg-primary) 20%, transparent 100%);*/
+}
+
+/* --- ২. Celestial Carousel (Coverflow Effect) --- */
+.celestial-carousel {
+    width: 100%;
+    padding-top: 50px !important;
+    padding-bottom: 50px !important;
+}
+
+.celestial-carousel .swiper-slide {
+    width: 440px !important;
+    height: auto;
+    /*filter: brightness(0.7) saturate(0.8);
+    transition: filter 0.5s ease;*/
+}
+/*
+.celestial-carousel .swiper-slide-active {
+    filter: brightness(1) saturate(1);
+}*/
+
+@media (max-width: 768px) {
+    .celestial-carousel .swiper-slide {
+        width: 90% !important;
+    }
+    .celestial-carousel-wrapper::before,
+    .celestial-carousel-wrapper::after {
+        width: 10%;
+    }
+}
+
+/* --- ৩. Crystal Testimonial Card --- */
+.testimonial-crystal-card {
+    position: relative;
+    width: 100%;
+    min-height: 280px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, var(--card-gradient-start, var(--surface-glass)), var(--card-gradient-end, var(--surface-glass)));
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+/*
+.swiper-slide-active .testimonial-crystal-card {
+    border-color: rgba(0, 242, 234, 0.5); /* Using accent-primary RGB 
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), 0 0 15px var(--accent-primary);
+}*/
+
+/* Lens Flare Effect from v7.0 */
+.swiper-slide-active .testimonial-crystal-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 50% 50%, rgba(0, 242, 234, 0.15) 0%, transparent 20%);
+    animation: lens-flare-rotate 15s linear infinite;
+    z-index: 0;
+}
+@keyframes lens-flare-rotate {
+    to { transform: rotate(360deg); }
+}
+.testimonial-crystal-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- ৪. কার্ডের ভেতরের স্টাইল --- */
+.testimonial-crystal-card .testimonial-card__header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.testimonial-crystal-card .author-name {
+    font-size: 1.1rem !important;
+    color: var(--text-primary) !important;
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+.testimonial-crystal-card .ant-rate {
+    color: var(--accent-primary);
+}
+
+/* Animated "Star-Fall" Rating from v7.0 */
+.testimonial-crystal-card .ant-rate .ant-rate-star {
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: star-fall 0.6s ease-out forwards;
+}
+.testimonial-crystal-card .ant-rate .ant-rate-star:nth-child(1) { animation-delay: 0.1s; }
+.testimonial-crystal-card .ant-rate .ant-rate-star:nth-child(2) { animation-delay: 0.2s; }
+.testimonial-crystal-card .ant-rate .ant-rate-star:nth-child(3) { animation-delay: 0.3s; }
+.testimonial-crystal-card .ant-rate .ant-rate-star:nth-child(4) { animation-delay: 0.4s; }
+.testimonial-crystal-card .ant-rate .ant-rate-star:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes star-fall {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.testimonial-crystal-card .verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(40, 167, 69, 0.15); /* Using a generic success color */
+    border: 1px solid rgba(40, 167, 69, 0.4);
+    color: #28a745;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 4px;
+    cursor: pointer;
+}
+
+.testimonial-crystal-card .testimonial-card__comment {
+    color: var(--text-primary) !important;
+    font-size: 1rem;
+    line-height: 1.7;
+    flex-grow: 1;
+    font-style: italic;
+    position: relative;
+    padding-left: 24px;
+    margin: 0 !important;
+}
+
+.testimonial-crystal-card .testimonial-card__comment::before {
+    content: '“';
+    font-family: 'Georgia', serif;
+    font-size: 4rem;
+    color: var(--accent-primary);
+    position: absolute;
+    left: -15px;
+    top: -20px;
+    opacity: 0.15;
+    z-index: 0;
+    line-height: 1;
+    transition: transform 0.4s ease, color 0.4s ease;
+}
+.testimonial-crystal-card:hover .testimonial-card__comment::before {
+    transform: rotate(-10deg);
+    color: var(--text-primary);
+}
+
+.testimonial-crystal-card .testimonial-card__admin-reply {
+    background: rgba(0, 242, 234, 0.1);
+    border: 1px solid rgba(0, 242, 234, 0.2);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 24px;
+    font-size: 0.9rem;
+}
+.admin-reply-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--accent-primary) !important;
+    margin-bottom: var(--spacing-sm);
+}
+
+/* --- ৫. পপওভার স্টাইল --- */
+.ant-popover .ant-popover-inner {
+    background: var(--surface-glass) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 8px !important;
+}
+.ant-popover .ant-popover-arrow::before,
+.ant-popover .ant-popover-arrow::after {
+    background: var(--surface-glass) !important;
+}
+.ant-popover .ant-popover-inner-content {
+    color: var(--text-secondary) !important;
+}
+.ant-popover .ant-popover-title {
+    color: var(--text-primary) !important;
+    border-bottom: 1px solid var(--border-glass) !important;
+}
+/* ... (মূল কাঠামো অপরিবর্তিত) ... */
+.celestial-carousel .swiper-slide {
+    filter: brightness(0.6) saturate(0.5);
+    transition: filter 0.7s ease, transform 0.7s ease; /* আরও মসৃণ ট্রানজিশন */
+}
+.celestial-carousel .swiper-slide-active {
+    filter: brightness(1) saturate(1);
+    transform: scale(1.05); /* সক্রিয় কার্ডকে সামান্য বড় দেখানো */
+}
+.swiper-slide-active .testimonial-crystal-card {
+    border-color: var(--accent-primary);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), 0 0 25px rgba(var(--accent-primary-rgb), 0.3);
+}

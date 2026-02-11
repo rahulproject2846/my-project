@@ -1,0 +1,265 @@
+/* =================================================================
+    Preloader.css (The Genesis Crystal - v2 - Upgraded Fade Out)
+    ================================================================= */
+
+.genesis-preloader {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-primary);
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.6s 0.3s ease, visibility 0.6s 0.3s ease;
+}
+.genesis-preloader.loaded {
+  opacity: 0;
+  visibility: hidden;
+}
+.preloader-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+
+/* --- Phase 1: The Spark --- */
+@keyframes spark-pulse {
+  0%, 100% { transform: scale(0.8); box-shadow: 0 0 10px var(--accent-primary); }
+  50% { transform: scale(1.2); box-shadow: 0 0 25px var(--accent-primary); }
+}
+.spark {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 8px; height: 8px;
+  background: var(--accent-primary);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  animation: spark-pulse 1.5s infinite ease-in-out;
+  opacity: 0;
+}
+.spark-phase.visible .spark {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* --- Phase 2: The Forming Shards --- */
+.shards-phase {
+  position: absolute;
+  inset: 0;
+  transform: scale(0);
+  opacity: 0;
+}
+.shards-phase.visible {
+  animation: form-shards 0.7s forwards cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes form-shards {
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* CSS দিয়ে শার্ড তৈরি */
+.shards-phase::before, .shards-phase::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100%; height: 2px;
+  background: var(--border-glass);
+}
+.shards-phase::before { transform: translate(-50%, -50%) rotate(45deg); }
+.shards-phase::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+/* --- Phase 3: The Orbital Ring --- */
+.orbital-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--border-glass);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.8);
+}
+.ring-phase.visible .orbital-ring {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* লোডিং প্রগ্রেস অ্যানিমেশন */
+.orbital-ring::before {
+  content: '';
+  position: absolute;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--accent-primary);
+  animation: spin-progress 1.5s linear infinite;
+}
+@keyframes spin-progress {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Phase 4: The Core Ignition --- */
+.core-logo {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-heading);
+  font-size: 5rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  opacity: 0;
+  text-shadow: 0 0 5px var(--accent-primary);
+}
+.core-phase.visible .core-logo {
+  opacity: 1;
+  transition: opacity 1s 0.2s ease;
+  animation: core-glow 3s infinite alternate;
+}
+@keyframes core-glow {
+  from { text-shadow: 0 0 10px var(--accent-primary); }
+  to { text-shadow: 0 0 30px var(--accent-primary), 0 0 10px var(--accent-secondary); }
+}
+/* ... (ফাইলের উপরের Phase 1 থেকে 4 পর্যন্ত CSS অপরিবর্তিত থাকবে) ... */
+
+
+/* --- Phase 5: The Shatter & Fade (চূড়ান্ত এবং আপগ্রেডেড) --- */
+
+/* যখন 'loaded' ক্লাস যুক্ত হয়, তখন প্রতিটি অংশকে আলাদাভাবে অ্যানিমেট করা হবে */
+
+/* ১. মূল কন্টেইনারটি অদৃশ্য হয়ে যাবে */
+.genesis-preloader.loaded {
+    opacity: 0;
+    visibility: hidden;
+    /* এখানে ট্রানজিশন ডিলে বাড়ানো হলো যাতে ভেতরের অ্যানিমেশনগুলো শেষ হতে পারে */
+    transition: opacity 0.5s 0.8s ease, visibility 0.5s 0.8s ease;
+}
+
+/* ২. অরবিটাল রিংটি ভেঙে যাবে */
+.genesis-preloader.loaded .orbital-ring {
+    animation: shatter-ring 0.8s forwards cubic-bezier(0.76, 0, 0.24, 1);
+}
+@keyframes shatter-ring {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+        border-color: var(--border-glass);
+    }
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+        /* ভাঙা কাঁচের মতো দেখানোর জন্য বর্ডার স্টাইল পরিবর্তন */
+        border-style: dotted;
+        border-color: var(--accent-primary);
+    }
+}
+/* রিং-এর প্রগ্রেস অ্যানিমেশনটি বন্ধ করা হবে */
+.genesis-preloader.loaded .orbital-ring::before {
+    animation: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* ৩. ভেতরের শার্ডগুলো অদৃশ্য হয়ে যাবে */
+.genesis-preloader.loaded .shards-phase {
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+/* ৪. কেন্দ্রীয় "X" লোগোটি উজ্জ্বল হয়ে ফেড-আউট হবে */
+.genesis-preloader.loaded .core-logo {
+    animation: core-flash-out 1s forwards ease-in-out;
+}
+@keyframes core-flash-out {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        text-shadow: 0 0 30px var(--accent-primary);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+        /* একটি উজ্জ্বল ফ্ল্যাশের জন্য শ্যাডো বাড়ানো হলো */
+        text-shadow: 0 0 50px #fff, 0 0 30px var(--accent-primary);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+        text-shadow: 0 0 10px #fff;
+    }
+}
+
+/* ৫. স্পার্ক (যদি তখনও থাকে) অদৃশ্য হবে */
+.genesis-preloader.loaded .spark {
+    transition: opacity 0.2s ease;
+    opacity: 0;
+}
+
+/* --- Phase 5: The Shatter & Fade (চূড়ান্ত এবং আপগ্রেডেড) --- */
+
+/* যখন 'loaded' ক্লাস যুক্ত হয়, তখন প্রতিটি অংশকে আলাদাভাবে অ্যানিমেট করা হবে */
+
+/* ১. মূল কন্টেইনারটি অদৃশ্য হয়ে যাবে */
+.genesis-preloader.loaded {
+    opacity: 0;
+    visibility: hidden;
+    /* এখানে ট্রানজিশন ডিলে বাড়ানো হলো যাতে ভেতরের অ্যানিমেশনগুলো শেষ হতে পারে */
+    transition: opacity 0.5s 0.8s ease, visibility 0.5s 0.8s ease;
+}
+
+/* ২. অরবিটাল রিংটি ভেঙে যাবে */
+.genesis-preloader.loaded .orbital-ring {
+    animation: shatter-ring 0.8s forwards cubic-bezier(0.76, 0, 0.24, 1);
+}
+@keyframes shatter-ring {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+        border-color: var(--border-glass);
+    }
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+        /* ভাঙা কাঁচের মতো দেখানোর জন্য বর্ডার স্টাইল পরিবর্তন */
+        border-style: dotted;
+        border-color: var(--accent-primary);
+    }
+}
+/* রিং-এর প্রগ্রেস অ্যানিমেশনটি বন্ধ করা হবে */
+.genesis-preloader.loaded .orbital-ring::before {
+    animation: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* ৩. ভেতরের শার্ডগুলো অদৃশ্য হয়ে যাবে */
+.genesis-preloader.loaded .shards-phase {
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+/* ৪. কেন্দ্রীয় "X" লোগোটি উজ্জ্বল হয়ে ফেড-আউট হবে */
+.genesis-preloader.loaded .core-logo {
+    animation: core-flash-out 1s forwards ease-in-out;
+}
+@keyframes core-flash-out {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        text-shadow: 0 0 30px var(--accent-primary);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+        /* একটি উজ্জ্বল ফ্ল্যাশের জন্য শ্যাডো বাড়ানো হলো */
+        text-shadow: 0 0 50px #fff, 0 0 30px var(--accent-primary);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+        text-shadow: 0 0 10px #fff;
+    }
+}
+
+/* ৫. স্পার্ক (যদি তখনও থাকে) অদৃশ্য হবে */
+.genesis-preloader.loaded .spark {
+    transition: opacity 0.2s ease;
+    opacity: 0;
+}

@@ -1,0 +1,188 @@
+/* =================================================================
+   HeroSection.css (v5.0 - The Crystal Focus)
+   ================================================================= */
+
+/* --- ১. মূল সেকশন এবং ব্যাকগ্রাউন্ড --- */
+.hero-section-crystal {
+    min-height: 75vh;
+    padding: 100px 24px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-background-elements {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    /* টেক্সট এবং ক্যালকুলেটর থেকে ব্যাকগ্রাউন্ডকে আলাদা করা হচ্ছে */
+    filter: blur(5px) brightness(0.7);
+    transform: scale(1.1);
+}
+
+@keyframes slow-pan {
+    0% { transform: translate(0%, 0%) rotate(0deg); }
+    25% { transform: translate(5%, -5%) rotate(90deg); }
+    50% { transform: translate(0%, 10%) rotate(180deg); }
+    75% { transform: translate(-5%, -5%) rotate(270deg); }
+    100% { transform: translate(0%, 0%) rotate(360deg); }
+}
+
+.aurora-layer {
+    position: absolute;
+    inset: -50%;
+    background: radial-gradient(circle at 20% 20%, hsla(190, 60%, 25%, 0.4) 0px, transparent 40%),
+                radial-gradient(circle at 80% 70%, hsla(300, 60%, 22%, 0.4) 0px, transparent 40%);
+    animation: slow-pan 60s linear infinite;
+}
+
+.grid-layer {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--border-glass) 1px, transparent 1px);
+    background-size: 35px 35px;
+    opacity: 0.3;
+}
+
+.hero-content-crystal {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 900px; /* ক্যালকুলেটরের উপর নির্ভর করে সাইজ */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* --- ২. টাইটেল এবং সাবটাইটেল (De-emphasized) --- */
+.hero-text-content {
+    text-align: center;
+    margin-bottom: 40px;
+    /* অ্যানিমেশনের জন্য */
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fade-in-up 1s ease-out 0.2s forwards;
+}
+
+.hero-title-crystal, .hero-subtitle-crystal {
+    color: var(--text-secondary) !important;
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
+    transition: color 0.3s ease;
+}
+
+.hero-title-crystal {
+    font-size: clamp(2rem, 5vw, 2.5rem) !important;
+}
+
+.hero-subtitle-crystal {
+    font-size: clamp(1rem, 2vw, 1.1rem) !important;
+    max-width: 500px;
+    margin: 16px auto 0 !important;
+}
+
+
+/* --- ৩. The Crystal (Exchange Calculator) --- */
+.exchange-calculator-crystal-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: var(--spacing-lg);
+    border: none !important;
+    
+    /* আমাদের প্রধান গ্লাস ইফেক্ট 
+    background: var(--surface-glass);
+    backdrop-filter: blur(12px) saturate(130%);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 
+                inset 0 0 0 1.5px rgba(255, 255, 255, 0.08);*/
+    
+    overflow: hidden; /* গ্লেয়ার ইফেক্টকে ভেতরে রাখার জন্য */
+    
+    /* অ্যানিমেশনের জন্য */
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+    animation: pop-in 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+}
+
+@keyframes pop-in {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.crystal-content {
+    padding: 0px; /* আপনার ক্যালকুলেটরের প্রয়োজন অনুযায়ী প্যাডিং দিন */
+}
+
+/* --- ৪. ইন্টারেক্টিভ আলোর প্রতিফলন (Glare) --- */
+.crystal-glare {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+    border-radius: 50%;
+    
+    /* ডিফল্ট পজিশন হবে সেন্টারের বাইরে */
+    left: 0;
+    top: 0;
+    
+    pointer-events: none; /* যাতে এটি মাউস ইভেন্টে বাধা না দেয় */
+    opacity: 0;
+    
+    /* মাউস মুভমেন্টের সময় transform হবে, তাই ট্রানজিশন দরকার নেই */
+    /* কিন্তু opacity-এর জন্য ট্রানজিশন রাখা যেতে পারে */
+    transition: opacity 0.4s ease;
+    
+    /* এটি এলিমেন্টের সেন্টারে থাকবে, JS শুধু translate করবে */
+    transform-origin: center center; 
+    margin-left: -200px; /* width এর অর্ধেক */
+    margin-top: -200px;  /* height এর অর্ধেক */
+}
+
+/* --- ৫. স্ক্রল ইন্ডিকেটর (অপরিবর্তিত) --- */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    opacity: 0;
+    animation: fade-in-up 1s ease-out 1.5s forwards;
+}
+.scroll-indicator .mouse-icon {
+    width: 24px; height: 38px; border: 2px solid var(--border-glass);
+    border-radius: 12px; position: relative;
+}
+.scroll-indicator .mouse-icon::before {
+    content: ''; width: 4px; height: 8px; position: absolute;
+    top: 8px; left: 50%; transform: translateX(-50%);
+    background-color: var(--accent-primary); border-radius: 2px;
+    animation: scroll-wheel 2.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes scroll-wheel { 0% { transform: translateY(-6px) translateX(-50%); opacity: 1; } 50% { opacity: 1; } 100% { transform: translateY(10px) translateX(-50%); opacity: 0; } }
+
+@keyframes fade-in-up { to { opacity: 1; transform: translateY(0); } }
+
+/* ... (মূল কাঠামো অপরিবর্তিত) ...
+.hero-section-crystal {
+    min-height: 100vh;
+} */
+
+.exchange-calculator-crystal-wrapper {
+    /* ... */
+    /* নতুন গ্লো ইফেক্ট */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 
+                inset 0 0 0 1.5px rgba(255, 255, 255, 0.08),
+                0 0 30px rgba(var(--accent-primary-rgb), 0.1); /* হালকা গ্লো */
+    transition: all 0.4s ease;
+}
+.exchange-calculator-crystal-wrapper:hover {
+    transform: translateY(-5px);
+     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), 
+                inset 0 0 0 1.5px rgba(var(--accent-primary-rgb), 0.3),
+                0 0 40px rgba(var(--accent-primary-rgb), 0.2);
+}

@@ -1,0 +1,188 @@
+/* =================================================================
+   Footer.css (v7.0 - The Minimalist Crystal Footer)
+   ================================================================= */
+
+/* --- ১. মূল ফুটার এবং কন্টেইনার --- */
+.main-footer-minimalist {
+    position: relative;
+    padding: var(--spacing-xxl) 0;
+    background: transparent; /* মূল ব্যাকগ্রাউন্ড এখন স্বচ্ছ */
+}
+.footer-crystal-container {
+    position: relative;
+    padding: 56px;
+    background: var(--surface-glass);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid var(--border-glass);
+    border-radius: 24px; /* আরও বড়ো রেডিয়াস */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* উপরের দিকে একটি হাইলাইট */
+}
+
+/* --- ২. ফুটার গ্রিড লেআউট এবং অ্যানিমেশন --- */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr; /* কলামের অনুপাত */
+    gap: 48px;
+    padding-bottom: 56px;
+}
+.footer-column {
+    opacity: 1;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    transition-delay: calc(0.1s * var(--delay-index, 1));
+}
+.main-footer-minimalist.is-visible .footer-column {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.brand-column .footer-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 16px;
+}
+.brand-description {
+    color: var(--text-secondary) !important;
+    max-width: 280px;
+    line-height: 1.6;
+}
+.footer-column-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+}
+
+/* --- ৩. লিঙ্ক এবং নিউজলেটার স্টাইল --- */
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.footer-links a .anticon {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+}
+.footer-links a:hover {
+    color: var(--text-primary);
+}
+.footer-links a:hover .anticon {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.newsletter-description {
+    font-size: 0.9rem;
+    color: var(--text-secondary) !important;
+    margin-bottom: 16px !important;
+}
+.newsletter-form {
+    position: relative;
+}
+.newsletter-input.ant-input {
+    background: var(--surface-glass) !important;
+    border: 1px solid var(--border-glass) !important;
+    color: var(--text-primary) !important;
+    padding: 12px 50px 12px 16px !important; /* ডানদিকে বাটনের জন্য জায়গা */
+    border-radius: 8px !important;
+    height: 44px;
+}
+.newsletter-button {
+    position: absolute;
+    right: 5px;
+    top:100%;
+    transform: translateY(-50%);
+    background: var(--surface-glassy) !important;
+    color: var(--text-secondary) !important;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-glass);
+}
+.newsletter-button:hover {
+    background: var(--bg-primary) !important;
+    transform: translateY(-50%) scale(1.1);
+    color: var(--accent-primary) !important;
+    border: var(--border-glass) !important;
+    transition: all .3s !important;
+}
+
+/* --- ৪. ফুটারের নিচের বার --- */
+.footer-bottom-bar {
+    padding-top: 24px;
+    border-top: 1px solid var(--border-glass);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.copyright-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary) !important;
+}
+.footer-legal-links {
+    display: flex;
+    gap: 24px;
+}
+.footer-legal-links a {
+    font-size: 0.9rem;
+    color: var(--text-secondary) !important;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+.footer-legal-links a:hover {
+    color: var(--text-primary) !important;
+}
+
+/* --- ৫. রেসপন্সিভ স্টাইল --- */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media (max-width: 768px) {
+    .footer-crystal-container { padding: 32px; }
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .brand-column, .footer-column { align-items: center; }
+    .footer-links a { justify-content: center; }
+    .footer-bottom-bar { flex-direction: column; gap: 16px; }
+}
+
+.kinetic-footer-links{
+    
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+}
+.kinetic-social-links{
+    
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+}
+/* ... (মূল কাঠামো অপরিবর্তিত) ... */
+
+.kinetic-social-links a:hover {
+    color: var(--bg-primary);
+    background: var(--bg);
+    border-color: var(--accent-primary);
+    transform: translateY(-4px) rotate(-10deg); /* হালকা ঘূর্ণন */
+    box-shadow: 0 8px 20px rgba(var(--accent-primary-rgb), 0.3);
+}

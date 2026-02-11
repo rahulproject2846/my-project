@@ -1,0 +1,163 @@
+/* =================================================================
+   GatewayNexusSection.css (The Gateway Nexus)
+   ================================================================= */
+
+/* --- ১. মূল ক্রিস্টাল কার্ড --- */
+.nexus-crystal-card {
+    position: relative;
+    padding: 56px 64px;
+    background: var(--surface-glass);
+    backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid var(--border-glass);
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    margin: var(--spacing-xxl) 0;
+}
+
+.nexus-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 48px;
+}
+
+/* --- ২. বাম দিকের টেক্সট কন্টেন্ট --- */
+.nexus-text-content {
+    position: relative;
+    z-index: 2;
+}
+.nexus-small-title {
+    color: var(--accent-primary) !important;
+    font-weight: 600;
+    margin-bottom: 8px !important;
+}
+.nexus-main-title {
+    font-size: 2.5rem !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+    margin-bottom: 16px !important;
+    line-height: 1.2;
+}
+.nexus-description {
+    color: var(--text-secondary) !important;
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 400px;
+    margin-bottom: 32px !important;
+}
+.nexus-cta-button {
+    background: var(--accent-primary) !important;
+    color: var(--bg-primary) !important;
+    border: none !important;
+    height: 48px !important;
+    padding: 0 24px !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.nexus-cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(var(--accent-primary-rgb), 0.3);
+}
+
+/* --- ৩. ডান দিকের ভিজ্যুয়াল (Nexus) --- */
+.nexus-visual-container {
+    position: relative;
+    width: 100%;
+    height: 350px; /* একটি নির্দিষ্ট উচ্চতা */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes pulse-core {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 20px var(--accent-primary); }
+    50% { transform: scale(1.05); box-shadow: 0 0 35px var(--accent-primary); }
+}
+
+.nexus-core {
+    width: 60px; height: 60px;
+    background: var(--surface-glass);
+    border: 1px solid var(--accent-primary);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.8rem;
+    color: var(--accent-primary);
+    animation: pulse-core 4s infinite ease-in-out;
+}
+
+@keyframes rotate-orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.orbit {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed var(--border-glass);
+    animation: rotate-orbit linear infinite;
+}
+.orbit-1 {
+    width: 200px; height: 200px;
+    animation-duration: 25s;
+}
+.orbit-2 {
+    width: 320px; height: 320px;
+    animation-duration: 40s;
+    animation-direction: reverse;
+}
+
+.orbiting-gateway {
+    position: absolute;
+    width: 44px; height: 44px;
+    background: var(--surface-glass);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    animation: rotate-orbit linear infinite;
+    animation-direction: reverse; /* এটি আইকনকে সোজা রাখে */
+}
+.orbiting-gateway img {
+    border-radius: 50%;
+}
+/* অরবিট-১ এর গেটওয়ে পজিশনিং */
+.orbit-1 { animation-duration: 25s; }
+.orbit-1 .orbiting-gateway { animation-duration: 25s; }
+.gw-1-1 { top: 0; left: 50%; transform: translate(-50%, -50%); }
+.gw-1-2 { bottom: 10%; left: 15%; transform: translate(-50%, -50%); }
+.gw-1-3 { bottom: 10%; right: 15%; transform: translate(50%, -50%); }
+
+/* অরবিট-২ এর গেটওয়ে পজিশনিং */
+.orbit-2 { animation-duration: 40s; }
+.orbit-2 .orbiting-gateway { animation-duration: 40s; }
+.gw-2-1 { top: 50%; left: 0; transform: translate(-50%, -50%); }
+.gw-2-2 { top: 15%; right: 10%; transform: translate(-50%, -50%); }
+.gw-2-3 { bottom: 0; left: 50%; transform: translate(-50%, 50%); }
+
+
+/* --- ৪. রেসপন্সিভ স্টাইল --- */
+@media (max-width: 992px) {
+    .nexus-content-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .nexus-text-content {
+        order: 2; /* টেক্সট নিচে চলে যাবে */
+    }
+    .nexus-visual-container {
+        order: 1;
+        height: 300px;
+        margin-bottom: 40px;
+    }
+    .nexus-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+@media (max-width: 768px) {
+    .nexus-crystal-card { padding: 40px 24px; }
+    .nexus-main-title { font-size: 2rem !important; }
+}

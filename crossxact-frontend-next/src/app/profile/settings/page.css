@@ -1,0 +1,166 @@
+/* =================================================================
+   Settings Page CSS (Aurora Glass & Kinetic Flow Theme)
+   ================================================================= */
+
+/* --- মূল কন্টেইনার এবং লোডিং --- */
+.page-header-title {
+    margin-bottom: 32px !important;
+}
+
+.page-loading {
+    display: grid;
+    place-items: center;
+    min-height: 50vh;
+}
+
+/* --- Segmented Control (Tabs) --- */
+.ant-segmented {
+    background: var(--surface-glass);
+    padding: 8px;
+    border-radius: var(--border-radius);
+    margin-bottom: 40px;
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(10px);
+}
+.ant-segmented-item {
+    border-radius: 8px !important;
+    color: var(--text-secondary) !important;
+    transition: var(--transition-smooth);
+}
+.ant-segmented-item:hover {
+    background: rgba(var(--accent-primary-rgb), 0.1);
+}
+.ant-segmented-item-selected {
+    background: var(--accent-primary) !important;
+    color: var(--bg-primary) !important;
+    text-shadow: none !important;
+    box-shadow: var(--shadow-glow);
+}
+
+/* --- মূল সেটিংস কন্টেইনার --- */
+.settings-content-container {
+    background: var(--surface-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.settings-pane .ant-typography-secondary {
+    margin-bottom: 32px;
+}
+.settings-pane .ant-form {
+    max-width: 500px;
+}
+
+/* --- সেটিংসের ভেতরের ব্লক --- */
+.settings-block {
+    padding-bottom: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--border-glass);
+}
+.settings-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+/* --- ফর্ম এলিমেন্ট --- */
+.ant-form-item-label > label {
+    color: var(--text-secondary) !important;
+}
+.ant-input-affix-wrapper, .ant-input, .ant-input-password, .ant-select-selector {
+    background-color: rgba(var(--accent-primary-rgb), 0.05) !important;
+    border: 1px solid var(--border-glass) !important;
+    color: var(--text-primary) !important;
+    border-radius: 8px !important;
+}
+.ant-input-prefix .anticon {
+    color: var(--text-secondary) !important;
+}
+.ant-input:focus, .ant-input-affix-wrapper:focus-within {
+    border-color: var(--accent-primary) !important;
+    box-shadow: 0 0 0 2px rgba(var(--accent-primary-rgb), 0.2) !important;
+}
+.ant-btn {
+    border-radius: 8px !important;
+}
+.ant-btn-primary {
+    background: var(--accent-primary) !important;
+    border-color: var(--accent-primary) !important;
+    color: var(--bg-primary) !important;
+    font-weight: 600;
+}
+
+/* --- প্রোফাইল লেআউট --- */
+.profile-edit-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+}
+.avatar-uploader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    flex-shrink: 0;
+}
+.profile-edit-layout .ant-form {
+    flex-grow: 1;
+}
+
+/* --- টেবিল (Active Sessions) --- */
+.ant-table-wrapper, .ant-table {
+    background: transparent !important;
+}
+.ant-table-thead > tr > th {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+    border-bottom: 1px solid var(--border-glass) !important;
+}
+.ant-table-tbody > tr > td {
+    border-bottom: 1px solid var(--border-glass) !important;
+}
+.ant-table-tbody > tr.ant-table-row:hover > td {
+    background: var(--surface-glass) !important;
+}
+
+/* --- KYC Stepper --- */
+.kyc-content {
+    margin-top: 32px;
+}
+.ant-steps-item-title, .ant-steps-item-description {
+    color: var(--text-secondary) !important;
+}
+.ant-steps-item-process .ant-steps-item-title,
+.ant-steps-item-finish .ant-steps-item-title {
+    color: var(--text-primary) !important;
+}
+.ant-steps-item-process .ant-steps-item-icon {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-glow);
+}
+.ant-steps-item-finish .ant-steps-item-icon {
+    border-color: var(--accent-primary);
+}
+.ant-steps-item-finish .ant-steps-icon {
+    color: var(--accent-primary);
+}
+.ant-upload-dragger{
+    background: transparent !important;
+    border-color: var(--accent-primary) !important;
+}
+/* --- রেসপন্সিভ স্টাইল --- */
+@media (max-width: 768px) {
+    .profile-edit-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+    .settings-content-container {
+        padding: var(--spacing-lg);
+    }
+    .ant-segmented {
+        margin-bottom: var(--spacing-xl);
+    }
+}

@@ -1,0 +1,17 @@
+# dependencies
+node_modules
+
+# env
+.env
+.env.local
+
+# next
+.next
+
+# build
+dist
+build
+
+# misc
+.DS_Store
+.vercel

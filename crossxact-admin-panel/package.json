@@ -1,0 +1,69 @@
+{
+  "name": "crossxact-admin-panel",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@ant-design/icons": "^5.3.7",
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "antd": "^5.26.2",
+    "axios": "^1.7.2",
+    "cmdk": "^1.1.1",
+    "colorthief": "^2.6.0",
+    "dayjs": "^1.11.13",
+    "framer-motion": "^12.23.12",
+    "i18next": "^25.3.4",
+    "leaflet": "^1.9.4",
+    "lodash.debounce": "^4.0.8",
+    "nanoid": "^5.1.5",
+    "papaparse": "^5.5.3",
+    "react": "^18.3.1",
+    "react-beautiful-dnd": "^13.1.1",
+    "react-color": "^2.19.3",
+    "react-diff-view": "^3.3.2",
+    "react-dom": "^18.3.1",
+    "react-flow-renderer": "^10.3.17",
+    "react-hot-toast": "^2.5.2",
+    "react-i18next": "^15.6.1",
+    "react-leaflet": "^4.2.1",
+    "react-router-dom": "^6.23.1",
+    "react-scripts": "5.0.1",
+    "react-wordcloud": "^1.2.7",
+    "recharts": "^2.15.4",
+    "slugify": "^1.6.6",
+    "socket.io-client": "^4.8.1",
+    "swiper": "^11.2.10",
+    "web-vitals": "^2.1.4",
+    "zustand": "^5.0.5",
+    "zxcvbn": "^4.4.2"
+  },
+  "scripts": {
+    "start": "cross-env NODE_OPTIONS=--max-old-space-size=4096 react-scripts start",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "@types/react-beautiful-dnd": "^13.1.8",
+    "cross-env": "^7.0.3"
+  }
+}

@@ -1,0 +1,66 @@
+/* =================================================================
+   Profile Layout CSS (Unified Command Dashboard)
+   ================================================================= */
+
+/* --- ১. মূল লেআউট --- */
+.profile-layout-background {
+    background-color: #F7F7F9;
+    padding: 40px 0;
+}
+body[data-theme="dark"] .profile-layout-background {
+    background-color: var(--bg-primary);
+}
+
+.profile-layout-container {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 32px;
+    align-items: flex-start;
+}
+.profile-content-pane {
+    width: 100%;
+}
+
+/* --- ২. নতুন প্রোফাইল সাইডবার --- */
+.profile-sidebar-v2 {
+    position: sticky;
+    top: 100px;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    padding: 24px;
+}
+body[data-theme="dark"] .profile-sidebar-v2 {
+    background: var(--surface-glass);
+    border-color: var(--border-glass);
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #E5E7EB;
+}
+body[data-theme="dark"] .sidebar-header {
+    border-bottom-color: var(--border-glass);
+}
+.sidebar-header .user-name { margin: 0 !important; }
+
+.sidebar-menu-v2.ant-menu {
+    background: transparent !important;
+    border: none !important;
+}
+.sidebar-menu-v2 .ant-menu-item {
+    border-radius: 8px !important;
+    font-weight: 500;
+}
+.sidebar-menu-v2 .ant-menu-item-selected {
+    background-color: #EBF5FF !important;
+    color: #007BFF !important;
+}
+body[data-theme="dark"] .sidebar-menu-v2 .ant-menu-item-selected {
+    background-color: rgba(var(--accent-primary-rgb), 0.1) !important;
+    color: var(--accent-primary) !important;
+}

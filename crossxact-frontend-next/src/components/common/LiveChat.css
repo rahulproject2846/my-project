@@ -1,0 +1,95 @@
+/* --- Live Chat Beacon (বাটন) --- */
+.live-chat-beacon {
+    position: fixed;
+    bottom: 40px;
+    right: 40px; /* BackToTop বাটনের পাশে */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.8rem;
+    cursor: pointer;
+    z-index: 999;
+    
+    /*background: var(--accent-primary);*/
+    color: var(--accent-primary);
+    box-shadow: var(--shadow-glow);
+}
+
+/* --- Live Chat Window --- */
+.live-chat-window {
+    position: fixed;
+    bottom: 120px;
+    right: 40px;
+    width: 350px;
+    max-height: 500px;
+    display: flex;
+    flex-direction: column;   
+    background: var(--surface-glass);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--accent-primary);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+}
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid var(--border-glass);
+}
+.chat-header h3 { margin: 0; color: var(--text-primary); }
+.chat-header button { background: none; border: none; color: var(--text-secondary); font-size: 1.1rem; cursor: pointer; }
+
+.chat-body {
+    flex-grow: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 200px;
+}
+.chat-message p {
+    padding: 10px 16px;
+    border-radius: 12px;
+    max-width: 80%;
+    line-height: 1.5;
+}
+.chat-message.admin p {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-bottom-left-radius: 2px;
+    align-self: flex-start;
+}
+.chat-message.user p {
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+    border-bottom-right-radius: 2px;
+    align-self: flex-end;
+}
+
+.chat-input-form {
+    display: flex;
+    padding: 16px;
+    border-top: 1px solid var(--border-glass);
+}
+.chat-input-form input {
+    flex-grow: 1;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    padding: 10px;
+    color: var(--text-primary);
+    outline: none;
+}
+.chat-input-form button {
+    background: none;
+    border: none;
+    color: var(--accent-primary);
+    font-size: 1.5rem;
+    margin-left: 12px;
+    cursor: pointer;
+}

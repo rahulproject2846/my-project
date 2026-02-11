@@ -1,0 +1,71 @@
+/* =================================================================
+   Admin Settings Page CSS (The Core Configurator)
+   ================================================================= */
+
+.settings-page-container {
+    padding: 24px;
+}
+
+.page-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 32px;
+}
+
+.settings-loading {
+    display: grid;
+    place-items: center;
+    min-height: 60vh;
+}
+
+/* --- Accordion (Collapse) কাস্টমাইজেশন --- */
+.settings-collapse.ant-collapse {
+    background: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.settings-collapse .ant-collapse-item {
+    background: #fff; /* লাইট থিমের জন্য ডিফল্ট */
+    border: 1px solid #f0f0f0; /* লাইট থিমের জন্য ডিফল্ট */
+    border-radius: 8px !important;
+    overflow: hidden;
+}
+
+/* ডার্ক থিমের জন্য স্টাইল (যদি প্রয়োজন হয়) */
+/* body[data-theme="dark"] .settings-collapse .ant-collapse-item {
+    background: var(--surface-glass);
+    border-color: var(--border-glass);
+} */
+
+.settings-collapse .ant-collapse-header {
+    padding: 16px 24px !important;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.settings-collapse .ant-collapse-content {
+    background: transparent;
+    border-top: 1px solid #f0f0f0;
+}
+/* body[data-theme="dark"] .settings-collapse .ant-collapse-content {
+    border-top-color: var(--border-glass);
+} */
+
+.settings-collapse .ant-collapse-content-box {
+    padding: 24px;
+}
+
+/* ফর্ম আইটেমের মধ্যেকার গ্যাপ কমানো */
+.ant-collapse-content-box .ant-form-item {
+    margin-bottom: 16px;
+}

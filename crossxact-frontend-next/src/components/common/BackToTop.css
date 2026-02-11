@@ -1,0 +1,24 @@
+.back-to-top-ascender {
+    position: fixed;
+    bottom: 40px;
+    left: 40px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 998;
+
+    /* আমাদের ক্রিস্টাল থিম */
+    background: var(--surface-glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-lg);
+}
+.back-to-top-ascender:hover {
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-glow);
+}

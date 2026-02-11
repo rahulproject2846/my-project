@@ -1,0 +1,175 @@
+/* =================================================================
+   NotificationBar.css (v7.1 - The "Crystal Beacon" - Final Merged Version)
+   ================================================================= */
+
+/* --- ১. মূল কন্টেইনার এবং ডিসমিস অ্যানিমেশন --- */
+.crystal-beacon-wrapper {
+    max-width: 1440px;
+    margin: 32px auto;
+    position: relative;
+    z-index: 100;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+}
+
+.crystal-beacon-wrapper.dismissed {
+    transform: translateY(-20px) scale(0.95);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* --- ২. The Crystal Beacon (Shard Shape & Glass Effect) --- */
+.crystal-beacon {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 24px;
+    position: relative;
+    overflow: hidden;
+    /* আমাদের সিগনেচার ক্রিস্টাল গ্লাস ইফেক্ট */
+    border: 1px solid var(--border-glass);
+    /*background: var(--surface-glass);*/
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    /* কাস্টম "Crystal Shard" আকৃতি */
+    border-radius: var(--spacing-md);
+    /*clip-path: polygon(0% 15%, 15px 0%, calc(100% - 15px) 0%, 100% 15%, 100% 85%, calc(100% - 15px) 100%, 15px 100%, 0% 85%);*/
+}
+
+.beacon-glare {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    pointer-events: none;
+    opacity: 0.5;
+    transition: transform 0.5s ease-out;
+    transform: translate(-50%, -50%);
+}
+
+.crystal-beacon:hover .beacon-glare {
+    transform: translate(-50%, -50%) scale(1.5);
+}
+
+/* --- ৩. Kinetic Pulse Icon --- */
+.beacon-icon-wrapper {
+    position: relative;
+    font-size: 1.3rem;
+    color: var(--accent-primary);
+}
+
+.beacon-icon-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: var(--accent-primary);
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+    z-index: -1;
+}
+
+.beacon-icon-wrapper.pulse::after {
+    animation: sonar-pulse 0.7s ease-out;
+}
+
+@keyframes sonar-pulse {
+    0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.4; }
+    100% { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+}
+
+/* --- ৪. Carousel এবং Typewriter Text --- */
+.beacon-carousel-viewport {
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    display: flex;
+    align-items: center;
+}
+
+.beacon-text {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.blinking-cursor {
+    animation: blink 1s step-end infinite;
+    color: var(--accent-primary);
+    margin-left: 2px;
+}
+
+@keyframes blink { 
+    50% { opacity: 0; } 
+}
+
+.beacon-details-link {
+    margin-left: 16px;
+    font-weight: 600;
+    color: var(--accent-primary);
+    opacity: 0.8;
+    transition: var(--transition-smooth);
+}
+.beacon-details-link:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* --- ৫. Holographic Dots এবং Controls --- */
+.beacon-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.holographic-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.holographic-dots .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--border-glass);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.holographic-dots .dot:hover {
+    background: var(--text-secondary);
+}
+
+.holographic-dots .dot.active {
+    background: var(--accent-primary);
+    transform: scale(1.4);
+    box-shadow: 0 0 8px var(--accent-primary);
+}
+
+.control-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 4px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.control-btn:hover {
+    color: var(--text-primary);
+    transform: scale(1.15);
+}
+
+.sound-toggle.active {
+    color: var(--accent-primary);
+}

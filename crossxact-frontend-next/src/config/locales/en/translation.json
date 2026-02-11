@@ -1,0 +1,53 @@
+{
+  "home": "Home",
+  "aboutUs": "About Us",
+  "blog": "Our Blog",
+  "contact": "Contact Us",
+  
+  "weSupportTitle": "We Support",
+  "noPaymentMethods": "No supported payment methods to display.",
+
+  "howItWorksTitle": "How It Works",
+  "step1Title": "Choose & Calculate",
+  "step1Desc": "Select currencies and enter the amount.",
+  "step1Info": "Our real-time calculator ensures you get the most accurate rates.",
+  "step2Title": "Provide Details",
+  "step2Desc": "Enter your account and transaction info.",
+  "step2Info": "Your data is encrypted and securely transmitted to our servers.",
+  "step3Title": "Confirm & Pay",
+  "step3Desc": "Review your order and make the payment.",
+  "step3Info": "Double-check all details before confirming. A unique ID will be generated for tracking.",
+  "step4Title": "Receive Funds",
+  "step4Desc": "Get your exchanged currency in your account.",
+  "step4Info": "Most transactions are completed within minutes.",
+
+  "latestExchangesTitle": "Global Exchange Terminal",
+  "noRecentTransactions": "No recent transactions to display.",
+
+  "ourReservesTitle": "Our Active Reserves",
+
+  "trackExchangeTitle": "Track Your Exchange",
+
+  "testimonialsTitle": "What Our Clients Say",
+  "noTestimonialsFound": "No customer testimonials available yet.",
+  "leaveTestimonial": "Leave a Testimonial",
+  
+  "latestNewsTitle": "Latest News & Insights",
+  "noNewsAvailable": "No news posts found.",
+
+  "paymentMethodsTitle": "Trusted Payment Gateways",
+  "all": "All",
+  "e-wallet": "E-Wallet",
+  "crypto": "Crypto",
+  "bank": "Bank",
+  "noGatewaysForFilter": "No gateways match this filter.",
+
+  "copyrightText": "© 2025 CrossXact. All rights reserved.",
+  "company": "Company",
+  "legal": "Legal",
+  "socials": "Socials",
+  "followUs": "Follow Us",
+  "newsletter": "Newsletter",
+  "privacyPolicy": "Privacy Policy",
+  "termsOfService": "Terms of Service"
+}

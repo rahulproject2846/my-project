@@ -1,0 +1,312 @@
+/* =================================================================
+   Contact Us Page CSS (আপনার দেওয়া অ্যানিমেশন সহ চূড়ান্ত সংস্করণ)
+   ================================================================= */
+
+/* --- ১. মূল পেজ এবং প্যানেল --- */
+.contact-page-main {}
+.contact-crystal-panel-v2 {
+    display: flex;
+    align-items: center;
+    justify-items: center;
+    flex-direction: row;
+    /*gap: 80px;*/
+}
+.contact-info-column{
+    width: 100%;
+}
+/* --- ২. বাম কলাম: তথ্য --- */
+.contact-info-column .contact-title {
+    font-size: clamp(3rem, 7vw, 4.5rem) !important;
+    line-height: 1.1 !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+}
+.contact-info-column .contact-title .highlight {
+    color: var(--accent-primary);
+}
+.contact-info-column .contact-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary) !important;
+    margin-bottom: 56px !important;
+    max-width: 400px;
+}
+.info-block {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+.info-icon {
+    font-size: 1.5rem;
+    color: var(--accent-primary);
+    margin-top: 4px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    border: 1px solid var(--border-glass);
+    padding: var(--spacing-md);
+    border-radius: 50%;
+}
+.info-block:hover .info-icon {
+    transform: scale(1.1);
+    border-color: rgba(var(--accent-primary-rgb), 0.4);
+}
+.info-label {
+    display: block;
+    color: var(--text-secondary) !important;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+.info-data {
+    color: var(--text-primary) !important;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+.info-data:hover {
+    color: var(--accent-primary);
+}
+
+/* --- ৩. ডান কলাম: ফর্ম কন্টেইনার (আপনার দেওয়া অ্যানিমেশন সহ) --- */
+.contact-form-column-v2 {
+    position: relative; /* অ্যানিমেশনের জন্য অপরিহার্য */
+    overflow: hidden;   /* অ্যানিমেশনকে কন্টেইনারের ভেতরে রাখার জন্য */
+    
+    padding: 64px;
+    /*background: var(--surface-glass);*/
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid var(--border-glass);
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);   
+    width:100% ;
+}
+
+/* নতুন: আপনার দেওয়া অ্যানিমেটেড বর্ডার লাইন */
+.contact-form-column-v2::before,
+.contact-form-column-v2::after {
+    content: '';
+    position: absolute;
+    background: var(--accent-primary);
+    box-shadow: 0 0 8px var(--accent-primary), 0 0 12px var(--accent-primary);
+    opacity: .5;
+}
+
+/* প্রথম আলোর রেখা (উপর থেকে ডান দিকে, তারপর নিচে) */
+.contact-form-column-v2::before {
+    animation: animate-border-top-right 4s linear infinite;
+}
+
+/* দ্বিতীয় আলোর রেখা (নিচ থেকে বাম দিকে, তারপর উপরে) */
+.contact-form-column-v2::after {
+    animation: animate-border-bottom-left 4s linear infinite;
+    animation-delay: 4s; /* দুটি অ্যানিমেশনের মধ্যে ডিলে */
+}
+
+/* --- ফর্মের ভেতরের বাকি স্টাইল --- */
+.contact-form-column-v2 .ant-typography {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+}
+.contact-form-column-v2 .ant-form-item {
+    position: relative;
+    margin-bottom: 40px;
+}
+.contact-form-column-v2 .ant-form-item-label > label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0 !important;
+}
+.contact-form-column-v2 .ant-input-affix-wrapper,
+.contact-form-column-v2 .ant-input {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 8px 0 !important;
+    color: var(--text-primary) !important;
+    box-shadow: none !important;
+}
+.contact-form-column-v2 .ant-input-affix-wrapper, #message{
+    
+    border-bottom: 1px solid var(--border-glass) !important;
+}
+
+.contact-form-column-v2 .ant-input::placeholder { color: var(--text-secondary); }
+.contact-form-column-v2 .ant-input-affix-wrapper::after,
+.contact-form-column-v2 .ant-input::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0;
+    width: 100%; height: 2px;
+    background: var(--accent-primary);
+    box-shadow: 0 0 8px var(--accent-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.contact-form-column-v2 .ant-input-affix-wrapper:focus-within,
+.contact-form-column-v2 .ant-input:focus {
+    border-color: transparent !important;
+}
+.contact-form-column-v2 .ant-input-affix-wrapper:focus-within::after,
+.contact-form-column-v2 .ant-input:focus::after {
+    transform: scaleX(1);
+}
+.contact-form-column-v2 .ant-input-suffix {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+.contact-form-column-v2 .ant-checkbox-wrapper { color: var(--text-secondary); }
+.custom-checkbox .ant-checkbox-inner {
+    background-color: transparent;
+    border-color: var(--border-glass);
+}
+.custom-checkbox .ant-checkbox-checked .ant-checkbox-inner {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+.submit-button-gradient.ant-btn-primary {
+    background: var(--accent-primary) !important;
+    color: var(--bg-primary) !important;
+    height: 48px !important;
+    font-weight: 600;
+    border-radius: 8px !important;
+    border: none !important;
+    transition: all 0.3s ease;
+}
+.submit-button-gradient.ant-btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(var(--accent-primary-rgb), 0.3);
+}
+
+/* --- ৪. আপগ্রেডেড FAQ সেকশন --- */
+.faq-section-upgraded { padding: var(--spacing-xxl) 0; }
+.faq-section-upgraded .section-header { text-align: center; }
+.faq-section-upgraded .section-title .highlight { color: var(--accent-primary); }
+.faq-section-upgraded .section-description { color: var(--text-secondary); }
+.faq-section-upgraded .ant-collapse {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    background: transparent !important;
+    border: none !important;
+    padding: var(--spacing-lg);
+}
+.faq-crystal-item.ant-collapse-item {
+    background: var(--surface-glass) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 12px !important;
+    margin-bottom: 0 !important;
+    transition: all 0.3s ease;
+}
+.faq-crystal-item.ant-collapse-item:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-3px);
+}
+.faq-crystal-item .ant-collapse-header {
+    color: var(--text-primary) !important;
+    font-weight: 600;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    padding: 20px 24px !important;
+}
+.faq-crystal-item.ant-collapse-item-active .ant-collapse-header {
+    color: var(--accent-primary) !important;
+}
+.faq-crystal-item .ant-collapse-content-box {
+    color: var(--text-secondary) !important;
+    padding: 0 24px 24px !important;
+}
+.faq-crystal-item .ant-collapse-content { border: none !important; }
+.faq-crystal-item .ant-collapse-expand-icon {
+    color: var(--text-primary) !important;
+    font-size: 1rem;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+.faq-crystal-item.ant-collapse-item-active .ant-collapse-expand-icon {
+    transform: rotate(45deg);
+    color: var(--accent-primary) !important;
+}
+
+/* --- ৫. রেসপন্সিভ --- */
+@media (max-width: 992px) {
+    .contact-crystal-panel-v2 { flex-direction: column; gap: 64px; }
+    .faq-section-upgraded .ant-collapse { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    .contact-info-column, .contact-form-column-v2 { text-align: center; }
+    .contact-form-column-v2 { padding: 48px; }
+    .info-block { justify-content: center; }
+}
+
+/* =================================================================
+   Keyframes (আপনার দেওয়া অ্যানিমেশন এখানে বাস্তবায়ন করা হলো)
+   ================================================================= */
+@keyframes animate-border-top-right {
+    0% {
+        top: 0; left: 0;
+        width: 0; height: 2px;
+    }
+    25% {
+        top: 0; left: 0;
+        width: 100%; height: 2px;
+    }
+    50% {
+        top: 0; left: 100%;
+        width: 2px; height: 0;
+    }
+    50.01% {
+        top: 0; left: 100%;
+        width: 2px; height: 0;
+    }
+    75% {
+        top: 0; left: 100%;
+        width: 2px; height: 100%;
+    }
+    100% {
+        top: 100%; left: 100%;
+        width: 0; height: 2px;
+    }
+}
+
+@keyframes animate-border-bottom-left {
+    0% {
+        bottom: 0; right: 0;
+        width: 0; height: 2px;
+    }
+    25% {
+        bottom: 0; right: 0;
+        width: 100%; height: 2px;
+    }
+    50% {
+        bottom: 0; right: 100%;
+        width: 2px; height: 0;
+    }
+    50.01% {
+        bottom: 0; right: 100%;
+        width: 2px; height: 0;
+    }
+    75% {
+        bottom: 0; right: 100%;
+        width: 2px; height: 100%;
+    }
+    100% {
+        bottom: 100%; right: 100%;
+        width: 0; height: 2px;
+    }
+}
+
+/* =================================================================
+   Pulsating Button Effect (ExchangeCalculator থেকে আনা)
+   ================================================================= */
+
+@keyframes pulse-cta {
+    0%, 100% { box-shadow: 0 0 20px rgba(0, 242, 234, 0.4); }
+    50% { box-shadow: 0 0 35px rgba(0, 242, 234, 0.7); }
+}
+.pulsating-cta.ant-btn-primary:not([disabled]) {
+    /* অ্যানিমেশনটি এখানে প্রয়োগ করা হচ্ছে */
+    animation: pulse-cta 2.5s infinite ease-in-out;
+}

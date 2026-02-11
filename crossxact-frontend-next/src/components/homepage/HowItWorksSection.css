@@ -1,0 +1,151 @@
+/* ===================================================================
+   HowItWorksSection.css (v7.0 - The Illuminated Path)
+   =================================================================== */
+
+/* --- ১. মূল কন্টেইনার এবং গ্রিড --- */
+.steps-container { 
+    position: relative; 
+}
+.steps-grid-crystal {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 40px; /* গ্যাপ বাড়ানো হলো */
+    position: relative;
+    z-index: 2;
+}
+
+/* --- ২. Illuminated SVG Path --- */
+.illuminated-path-svg {
+    position: absolute;
+    top: 50px; /* পজিশন সামঞ্জস্য করা হলো */
+    left: 0;
+    width: 100%;
+    height: 70px;
+    z-index: 1;
+    pointer-events: none;
+}
+.illuminated-path-svg path {
+    /* একটি গ্লো ইফেক্ট যোগ করা হচ্ছে */
+    filter: drop-shadow(0 0 5px var(--accent-primary));
+}
+@media (max-width: 991px) { .illuminated-path-svg { display: none; } }
+
+/* --- ৩. Crystal Card (নতুন ডিজাইন) --- */
+.step-card-wrapper {
+    perspective: 1500px;
+}
+.step-card-crystal {
+    position: relative;
+    height: 100%;
+    padding: 24px;
+    text-align: center;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    will-change: transform;
+
+    /* আমাদের সিগনেচার ক্রিস্টাল গ্লাস ইফেক্ট */
+    border-radius: 16px;
+    border: 1px solid var(--border-glass);
+    background: var(--surface-glass);
+    backdrop-filter: blur(12px) saturate(130%);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+.step-card-wrapper:hover .step-card-crystal {
+    transform: translateY(-10px) scale(1.03);
+    border-color: rgba(0, 242, 234, 0.5);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.card-glare { /* ইন্টারেক্টিভ গ্লেয়ার (HeroSection থেকে একই ক্লাস) */
+    position: absolute; width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+    border-radius: 50%; left: var(--mouse-x, 50%); top: var(--mouse-y, 50%);
+    pointer-events: none; opacity: 0; transition: opacity 0.5s ease;
+    transform: translate(-50%, -50%);
+}
+.step-card-wrapper:hover .card-glare {
+    opacity: 1;
+}
+
+.card-content {
+    position: relative; z-index: 2;
+}
+
+/* --- ৪. কন্টেন্ট স্টাইলিং --- */
+.lottie-wrapper {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 16px;
+    transition: transform 0.4s ease;
+}
+.step-card-wrapper:hover .lottie-wrapper {
+    transform: scale(1.08);
+}
+.step-title {
+    font-family: var(--font-heading);
+    font-size: 1.3rem !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    margin-bottom: 8px !important;
+}
+.step-description {
+    color: var(--text-secondary) !important;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    min-height: 55px; /* লেআউট ঠিক রাখার জন্য */
+}
+
+/* --- ৫. "More Info" মাইক্রো-ইন্টারঅ্যাকশন (একই রকম, শুধু ক্লাসনেম পরিবর্তন) --- */
+.more-info-toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.9rem; font-weight: 500;
+    color: var(--text-secondary) !important;
+    margin-top: 24px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    justify-content: center;
+}
+.more-info-toggle:hover {
+    color: var(--accent-primary) !important;
+}
+.more-info-icon { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.step-card-crystal.expanded .more-info-toggle .more-info-icon {
+    transform: rotate(135deg); /* + চিহ্নকে x চিহ্নে পরিণত করা */
+}
+.more-info-content {
+    max-height: 0; opacity: 0; overflow: hidden;
+    transition: max-height 0.5s ease-out, opacity 0.5s ease-out, margin-top 0.5s ease-out;
+    font-size: 0.9rem; color: var(--text-secondary) !important;
+}
+.step-card-crystal.expanded .more-info-content {
+    max-height: 150px;
+    opacity: 1;
+    margin-top: 16px;
+}
+
+/* ব্যাকগ্রাউন্ড নম্বর (আরও সূক্ষ্ম) */
+.step-card-crystal::after {
+    content: attr(data-step-number);
+    position: absolute; top: -10px; right: -30px;
+    font-size: 8rem; font-weight: 800; font-family: var(--font-heading);
+    color: rgba(255, 255, 255, 0.03); /* খুবই সূক্ষ্ম */
+    z-index: 1;
+    transition: transform 0.6s ease;
+    filter: blur(2px);
+}
+.step-card-wrapper:hover .step-card-crystal::after {
+    transform: rotate(-5deg) scale(1.05) translate(-10px, 10px);
+}
+
+/* ... (মূল কাঠামো অপরিবর্তিত) ... */
+.step-card-crystal {
+    /* ... */
+    transition: transform 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+}
+.step-card-wrapper:hover .step-card-crystal {
+    transform: translateY(-10px) scale(1.03) rotateY(var(--rotate-y, 0)) rotateX(var(--rotate-x, 0)); /* 3D Tilt পুনরায় যোগ করা হলো */
+    border-color: rgba(var(--accent-primary-rgb), 0.5);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 0 0 20px rgba(var(--accent-primary-rgb), 0.15);
+}

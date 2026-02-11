@@ -1,0 +1,173 @@
+/* =================================================================
+   NewsSection.css (v10.0 - The Crystal Mosaic)
+   ================================================================= */
+
+/* --- ১. Crystal Mosaic গ্রিড লেআউট --- */
+.crystal-mosaic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    gap: 32px;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-content: stretch
+;
+    align-items: stretch;
+    justify-content: space-around;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-content: stretch;
+}
+.secondary-posts-column {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100% !important;
+}
+
+/* --- ২. মোজাইক কার্ডের বেস স্টাইল --- */
+.mosaic-card {
+    position: relative;
+    display: block;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 100%;
+    border: 1px solid var(--border-glass);
+    box-shadow: var(--shadow-lg);
+    /*transition: transform 0.4s ease, box-shadow 0.4s ease;*/
+}/*
+.mosaic-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}*/
+/* Featured vs Secondary কার্ডের উচ্চতা */
+.mosaic-card-wrapper.featured {
+    grid-row: span 2;
+    min-height: 632px; /* 300px + 300px + 32px gap */
+    width: 100%;
+}
+.mosaic-card-wrapper:not(.featured) {
+    height: 300px;
+}
+
+.card-background-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mosaic-card:hover {
+    transform: scale(1.05);
+}
+
+.card-content-overlay {
+    position: relative;
+    z-index: 2;
+    padding: 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(to top, rgba(var(--bg-primary-rgb), 0.85) 10%, rgba(var(--bg-primary-rgb), 0.5) 40%, transparent 70%);
+}
+
+/* --- ৩. কার্ডের ভেতরের কন্টেন্ট --- */
+.card-category-tag {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.card-title {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+    align-self: flex-start; /* নিচের দিকে থাকবে */
+    margin-top: auto !important; /* টেক্সটকে নিচে ঠেলে দেওয়া */
+    margin-bottom: 16px !important;
+}
+.mosaic-card-wrapper.featured .card-title {
+    font-size: 2rem !important;
+}
+.mosaic-card-wrapper:not(.featured) .card-title {
+    font-size: 1.3rem !important;
+}
+
+.card-meta-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #ffffff;;
+}
+.author-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.author-info span {
+    font-weight: 500;
+    color: #ffffff;;
+}
+.publish-date {
+    font-family: var(--font-mono);
+}
+
+/* --- ৪. View All বাটন --- */
+.view-all-container {
+    text-align: center;
+    margin-top: 56px;
+}
+.view-all-button {
+    background: transparent !important;
+    border: 1px solid var(--border-glass) !important;
+    color: var(--text-secondary) !important;
+    font-weight: 600;
+    padding: 0 32px !important;
+    height: 48px !important;
+    transition: all 0.3s ease !important;
+}
+.view-all-button:hover {
+    border-color: var(--accent-primary) !important;
+    background: rgba(var(--accent-primary-rgb), 0.1) !important;
+    color: var(--accent-primary) !important;
+    transform: translateY(-3px);
+}
+
+/* --- ৫. রেসপন্সিভ স্টাইল --- */
+@media (max-width: 992px) {
+    .crystal-mosaic-grid {
+        display: flex;
+        flex-direction: column;
+    }
+    .mosaic-card-wrapper.featured {
+        min-height: 400px;
+    }
+}
+/* ... (মূল কাঠামো অপরিবর্তিত) ... */
+.mosaic-card {
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+}
+.mosaic-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+.card-background-image {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mosaic-card:hover .card-background-image {
+    transform: scale(1.1);
+}

@@ -1,0 +1,251 @@
+/* =================================================================
+   ExchangeCalculator.css (v10.1 - The Crystal Core - Final Merged)
+   ================================================================= */
+
+/* --- ১. মূল কন্টেইনার এবং ক্রিস্টাল মডিউল --- */
+.crystal-core-container {
+    position: relative;
+    /*padding: 32px;*/ /* Base CSS: commented out */
+}
+
+.crystal-core-module {
+    position: relative;
+    padding: 40px;
+    background: var(--surface-glass);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--spacing-lg); /* From previous update, kept as it's a visual improvement */
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    z-index: 2;
+    transition: box-shadow 0.5s ease;
+}
+
+/* Background state variants */
+.bgstate-success .crystal-core-module { box-shadow: 0 15px 50px rgba(0, 242, 234, 0.15); }
+.bgstate-error .crystal-core-module { box-shadow: 0 15px 50px rgba(212, 47, 205, 0.15); }
+
+/* Rate flash (transient) */
+.rate-up-flash { animation: ec-rate-up 900ms ease-in-out; }
+.rate-down-flash { animation: ec-rate-down 900ms ease-in-out; }
+
+@keyframes ec-rate-up {
+    0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.2); }
+    30% { box-shadow: 0 0 40px 10px rgba(40,167,69,0.1); }
+    100% { box-shadow: none; }
+}
+@keyframes ec-rate-down {
+    0% { box-shadow: 0 0 0 0 rgba(220,85,85,0.2); }
+    30% { box-shadow: 0 0 40px 10px rgba(220,85,85,0.1); }
+    100% { box-shadow: none; }
+}
+
+/* --- ২. ক্রিস্টাল অরব এবং আলোকিত শক্তিপথ --- */
+.crystal-steps-indicator {
+    justify-content: space-between;
+    align-items: center;
+    width: 60%;
+    margin: 0 auto 40px;
+    display: flex
+;
+    position: relative;
+}
+.step-path-background, .step-path-progress {
+    position: absolute;
+    height: 2px;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    z-index: -1;
+}
+.step-path-background { background: var(--border-glass); }
+.step-path-progress {
+    background: var(--accent-primary);
+    box-shadow: 0 0 10px var(--accent-primary);
+    transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.crystal-orb {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 1rem;
+    color: var(--text-secondary);
+    background: var(--bg-primary);
+    border: 2px solid var(--border-glass);
+    transition: all 0.4s ease;
+}
+.crystal-orb.active {
+    color: var(--text-primary);
+    border-color: var(--accent-primary);
+    background: var(--surface-glass);
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(0, 242, 234, 0.5);
+}
+
+/* --- ৩. ধাপ ট্রানজিশন এবং কন্টেন্ট --- */
+.steps-content-wrapper {
+    /* position: relative; */ /* Base CSS: commented out */
+    /* display: flex; */ /* Base CSS: commented out */
+    /* align-items: center; */ /* Base CSS: commented out */
+    /* justify-content: center; */ /* Base CSS: commented out */
+    min-height: 380px;
+}
+.step-content {
+    width: 100%;
+}
+
+/* --- ৪. গ্লাস ইনপুট এবং ড্রপডাউন --- */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-secondary); }
+.input-group { display: flex; gap: 12px; flex-direction: column; } /* Base CSS */
+
+.crystal-input.ant-input, .crystal-input.ant-input-affix-wrapper {
+    background: var(--surface-glass)  !important;
+    border: 1px solid var(--border-glass) !important;
+    color: var(--text-primary) !important;
+    font-size: 1.1rem !important;
+    border-radius: 8px !important;
+    height: 50px !important;
+    transition: all 0.3s ease;
+}
+.crystal-input.ant-input:focus, .crystal-input.ant-input-affix-wrapper:focus-within {
+    border-color: var(--accent-primary) !important;
+    box-shadow: 0 0 15px rgba(0, 242, 234, 0.3) !important;
+}
+
+.crystal-select__control {
+    height: 50px !important;
+    background: var(--surface-glass) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+.crystal-select__control--is-focused {
+    border-color: var(--accent-primary) !important;
+    box-shadow: 0 0 15px rgba(0, 242, 234, 0.3) !important;
+}
+.crystal-select__menu {
+    background: var(--bg-primary) !important;
+    border-radius: 8px !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid var(--border-glass) !important;
+    z-index: 10;
+}
+.crystal-select__option--is-focused { background: rgba(0, 242, 234, 0.1) !important; }
+.crystal-select__option--is-selected { background: rgba(0, 242, 234, 0.2) !important; }
+.crystal-select__single-value { color: var(--text-primary) !important; }
+
+/* --- ছবি এবং প্লেসহোল্ডার স্টাইল --- */
+.select-option-item, .select-value-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.select-option-icon, .select-value-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+}
+.select-option-icon-placeholder, .select-value-icon-placeholder {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #f0f0f0; /* Default placeholder color */
+    display: inline-block;
+    flex-shrink: 0; /* Prevents shrinking */
+}
+
+
+/* --- ৫. ক্রিস্টাল চিপস (প্রিসেট) --- */
+.quick-presets { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+.preset-btn {
+    background: var(--surface-glass);
+    border: 1px solid var(--border-glass);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.preset-btn:hover, .preset-btn.active {
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+    border-color: var(--accent-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 242, 234, 0.3);
+}
+
+/* --- ৬. ইন্টিগ্রেটেড ইনফো বার --- */
+.info-bar {
+    margin-top: 24px; padding: 12px;
+    background: var(--surface-glass) ;
+    border-radius: 8px;
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.info-bar span:first-child { color: var(--text-primary); }
+
+/* --- ৭. পালসেটিং CTA বাটন --- */
+@keyframes pulse-cta {
+    0%, 100% { box-shadow: 0 0 20px rgba(0, 242, 234, 0.4); }
+    50% { box-shadow: 0 0 35px rgba(0, 242, 234, 0.7); }
+}
+.cta-button {
+    width: 100%; height: 50px !important; margin-top: 24px;
+    background: var(--accent-primary) !important;
+    color: var(--bg-primary) !important;
+    border: none !important; font-weight: 600;
+    font-size: 1.1rem !important; border-radius: 8px !important;
+    transition: all 0.3s ease;
+}
+.cta-button:not([disabled]):hover { transform: translateY(-3px); }
+.cta-button:not([disabled]) { animation: pulse-cta 2.5s infinite ease-in-out; }
+
+/* --- ৮. অন্যান্য ধাপের স্টাইল --- */
+.order-summary { padding: 16px; border: 1px solid var(--border-glass); border-radius: 8px; margin-bottom: 24px; }
+.order-summary p { display: flex; justify-content: space-between; margin: 0; padding: 8px 0; border-bottom: 1px dashed var(--border-glass); }
+.order-summary p:last-child { border-bottom: none; }
+.order-summary span { color: var(--text-secondary); }
+.order-summary strong { color: var(--text-primary); }
+.display-value-accent { color: var(--accent-primary) !important; }
+
+.action-buttons { gap: 16px;
+    margin-top: 24px;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: nowrap;}
+
+.back-button { width: 100%; height: 50px !important; background: var(--surface-glass) !important; border: 1px solid var(--border-glass) !important; color: var(--text-secondary) !important; }
+.back-button:hover { color: var(--text-primary) !important; border-color: var(--text-primary) !important; }
+
+/* --- ৯. হলোগ্রাফিক রিসিট --- */
+.holographic-receipt {
+    text-align: center; padding: 24px;
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(0, 242, 234, 0.05), transparent);     
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+}
+.qr-code-container {
+    padding: 16px; background: white; border-radius: 8px;
+    display: inline-block; margin: 24px 0;
+}
+.holographic-receipt .ant-typography-strong {
+    font-size: 1.1rem; font-family: var(--font-mono);
+    color: var(--text-primary);
+}
+
+/* --- ১০. রেসপন্সিভ --- */
+@media (max-width: 768px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .crystal-core-module { padding: 24px; }
+    .crystal-steps-indicator { width: 80%; }
+    .action-buttons { flex-direction: column-reverse; }
+}

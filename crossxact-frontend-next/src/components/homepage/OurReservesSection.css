@@ -1,0 +1,185 @@
+/* =================================================================
+   OurReservesSection.css (v11.0 - Prestige Dashboard with Crystal Focus)
+   ================================================================= */
+
+/* --- ১. সেকশন এবং গ্রিড --- */
+.our-reserves-section { 
+    position: relative; z-index: 1; padding: var(--spacing-xxl) 0;
+}
+.reserves-grid-crystal {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    padding: 0 12px; /* কন্টেইনারের জন্য সামান্য প্যাডিং */
+}
+
+/* --- ২. Floating Crystal Card --- */
+.reserve-card-wrapper {
+    perspective: 1500px; /* 3D ডেপথ */
+    height: 100%;
+}
+.reserve-card-crystal {
+    position: relative;
+    height: 100%;
+    padding: 24px;
+    background: var(--surface-glass);
+    backdrop-filter: blur(12px) saturate(130%);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transform-style: preserve-3d;
+    will-change: transform, box-shadow, border-color;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    overflow: hidden; /* Glare এবং ::after কে ভেতরে রাখার জন্য */
+}/*
+.reserve-card-wrapper:hover .reserve-card-crystal {
+    transform: translateY(-10px) scale(1.03);
+    border-color: var(--accent-primary);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), 0 0 15px var(--accent-primary);
+}*/
+/* ইন্টারেক্টিভ Glare */
+.card-glare {
+    position: absolute;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 60%);
+    border-radius: 50%;
+    left: 50%; top: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    transform: translate(-50%, -50%);
+}
+.reserve-card-wrapper:hover .card-glare {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+/* "Ghost" কারেন্সি সিম্বল (আরও সূক্ষ্ম) */
+.reserve-card-crystal::after {
+    content: attr(data-currency-symbol);
+    position: absolute; top: 0px; right: -25px;
+    font-size: 7rem; font-weight: 800; font-family: var(--font-heading);
+    color: rgba(255, 255, 255, 0.05);
+    z-index: 1;
+    transition: transform 0.4s ease, color 0.4s ease;
+    pointer-events: none;
+}
+.reserve-card-wrapper:hover .reserve-card-crystal::after {
+    transform: translate(-20px, 10px) rotate(5deg);
+    color: rgba(var(--accent-primary-rgb), 0.1);
+}
+
+/* --- ৩. কন্টেন্ট লেআউট --- */
+.card-content {
+    position: relative; z-index: 2;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.card-header {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 24px;
+}
+.card-header .ant-avatar {
+    border: 2px solid rgba(var(--primary-rgb), 0.4);
+    box-shadow: 0 0 10px var(--accent-primary);
+}
+.card-title-wrapper {
+    display: flex; flex-direction: column; gap: 4px;
+}
+.card-title-wrapper .ant-typography {
+    color: var(--text-primary) !important; font-weight: 600;
+}
+.card-title-wrapper .ant-tag {
+    background: rgba(var(--accent-primary-rgb), 0.15);
+    border: 1px solid var(--accent-primary);
+    color: var(--accent-primary) !important; font-weight: 600;
+    font-size: 0.8rem; padding: 2px 8px;
+}
+.card-body {
+    text-align: left; flex-grow: 1; display: flex; flex-direction: column;
+}
+.card-body .body-label {
+    color: var(--text-secondary) !important; font-weight: 500; margin-bottom: 8px;
+}
+.reserve-amount {
+    font-family: var(--font-mono); color: var(--text-primary) !important;
+    font-size: clamp(2rem, 5vw, 2.5rem) !important; font-weight: 700 !important;
+    line-height: 0 !important;
+}
+.reserve-bar {
+    width: 100%; height: 5px; background: rgba(var(--border-glass), 0.5);
+    border-radius: 2.5px; margin: 12px 0;
+    overflow: hidden; /* Fill bar যেন বাইরে না যায় */
+}
+.reserve-bar-fill {
+    height: 100%; border-radius: 2.5px;
+    background: linear-gradient(90deg, var(--accent-primary), rgba(var(--accent-primary-rgb), 0.7));
+    transform: scaleX(var(--fill-percent, 0));
+    transform-origin: left;
+    transition: transform 1.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.is-visible .reserve-bar-fill { transform: scaleX(var(--fill-percent, 0)); } /* Scroll animation */
+
+.card-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.9rem; color: var(--text-secondary);
+    border-top: 1px dashed var(--border-glass);
+    padding-top: 12px;
+    margin-top: auto; /* Footer কে নিচে ঠেলে দেওয়া */
+}
+.card-footer strong { color: var(--text-primary); font-weight: 500; }
+
+/* --- ৪. Modal Theming (ক্রিস্টাল ইফেক্ট) --- */
+.ant-modal.reserve-modal-crystal .ant-modal-content {
+    background: var(--surface-glass) !important;
+    backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3),
+                inset 0 0 0 1.5px rgba(255, 255, 255, 0.08) !important;
+}
+.reserve-modal-crystal .ant-modal-header {
+    background: transparent !important; border-bottom: 1px solid var(--border-glass) !important;
+    padding-bottom: 16px !important;
+}
+.reserve-modal-crystal .ant-modal-title {
+    color: var(--text-primary) !important; font-size: 1.2rem !important; font-weight: 600;
+}
+.reserve-modal-crystal .ant-modal-body {
+    padding: 24px !important;
+}
+.reserve-modal-crystal .ant-list-item-meta-title {
+    color: var(--text-primary) !important; font-weight: 600;
+    font-family: var(--font-mono);
+}
+.reserve-modal-crystal .ant-list-item-meta-description {
+    color: var(--text-secondary) !important; font-size: 0.9rem;
+}
+.reserve-modal-crystal .ant-list-item {
+    border-bottom: 1px dashed var(--border-glass) !important;
+    padding: 12px 0 !important;
+}
+.reserve-modal-crystal .ant-list-item:last-child { border-bottom: none !important; }
+.reserve-modal-crystal .ant-skeleton-paragraph { background: rgba(var(--text-secondary-rgb), 0.2) !important; }
+
+/* --- ৫. Flash Animation --- */
+@keyframes card-flash {
+    0% { transform: scale(1); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); border-color: var(--border-glass); }
+    50% { transform: scale(1.02); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), 0 0 15px var(--accent-primary); border-color: var(--accent-primary); }
+    100% { transform: scale(1); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); border-color: var(--border-glass); }
+}
+.flashing-card .reserve-card-crystal {
+    animation: card-flash 0.8s ease-out;
+}
+/* ... (মূল কাঠামো অপরিবর্তিত) ... */
+.reserve-card-wrapper:hover .reserve-card-crystal {
+    transform: translateY(-10px) scale(1.03) rotateY(var(--rotate-y, 0)) rotateX(var(--rotate-x, 0));
+    border-color: var(--accent-primary);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 0 0 20px var(--accent-primary);
+}
+.reserve-bar-fill {
+    box-shadow: 0 0 10px var(--accent-primary); /* আলোকিত বার */
+}

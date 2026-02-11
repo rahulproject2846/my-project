@@ -1,0 +1,325 @@
+/* =================================================================
+   Header.css (v8.0 - Aurora Glass & Kinetic Flow)
+   ================================================================= */
+
+/* --- ১. মূল হেডার কাঠামো এবং গ্লাস ইফেক্ট --- */
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 900; /* Preloader এর নিচে থাকবে */
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-glass);
+    
+    /* আমাদের নতুন Aurora Glass ইফেক্ট */
+    background-color: transparent; /* ডিফল্ট ব্যাকগ্রাউন্ড স্বচ্ছ */
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+
+    transition: background-color 0.4s ease-in-out, padding 0.4s ease-in-out;
+}
+
+/* যখন ব্যবহারকারী স্ক্রল করবে */
+.main-header.scrolled {
+    padding: 12px 0;
+    background-color: var(--bg-primary); /* স্ক্রল করলে হালকা রঙ আসবে */
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+.main-header .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* --- ২. লোগো --- */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+.logo:hover {
+    transform: scale(1.05);
+}
+.logo-image {
+    height: 40px;
+    transition: var(--transition-smooth);
+}
+.logo:hover .logo-image {
+    filter: drop-shadow(0 0 8px var(--accent-primary));
+}
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+}
+
+/* --- ৩. ন্যাভিগেশন এবং "Kinetic" লিঙ্ক --- */
+.main-nav ul {
+    display: flex;
+    gap: 40px; /* গ্যাপ বাড়ানো হলো */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.main-nav a {
+    position: relative;
+    color: var(--text-secondary); /* ডিফল্ট রঙ গৌণ */
+    font-weight: 500;
+    font-size: 1rem;
+    text-decoration: none;
+    padding: 10px 5px;
+    transition: color 0.3s ease;
+}
+.main-nav a:hover, .main-nav a.active {
+    color: var(--text-primary);
+    text-shadow: 0 0 5px var(--accent-primary);
+}
+
+/* লিঙ্কের নিচের নিয়ন রেখা */
+
+.main-nav a.active::after, .main-nav a:hover::after {
+    transform: scaleX(1);
+}
+
+/* --- ৪. হেডার কন্ট্রোলস (বাটন) --- */
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+/* ম্যাগনেটিক বাটন র্যাপার */
+.magnetic-button-wrapper {
+    position: relative;
+}
+
+.control-btn-v2 {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 1px solid var(--border-glass);
+    color: var(--text-secondary);
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    font-size: 1.2rem;
+    overflow: hidden;
+}
+
+.control-btn-v2:hover {
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    background-color: rgba(0, 242, 234, 0.1);
+    box-shadow: var(--shadow-glow);
+    transform: scale(1.1); /* ম্যাগনেটিক ইফেক্টের সাথে এটি কাজ করবে */
+}
+
+/* প্রোফাইল অ্যাভাটার */
+.profile-avatar {
+    cursor: pointer;
+    border: 2px solid var(--border-glass);
+    transition: var(--transition-smooth);
+    height: 44px !important;
+    width: 44px !important;
+}
+.profile-avatar:hover {
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-glow);
+    transform: scale(1.1);
+}
+
+/* থিম টগল বাটন (বিদ্যমান অ্যানিমেশন সুন্দর, তাই শুধু রঙ পরিবর্তন) */
+.main-header .theme-toggle .theme-icon {
+    height: 44px;
+}
+body[data-theme="dark"] .main-header .theme-toggle .theme-icon-wrapper {
+    transform: translateY(-44px);
+}
+
+/* --- ৫. Command Palette (CMDK) নতুন স্টাইল --- */
+/* (এই স্টাইলগুলো আপনার globals.css ফাইলে রাখা ভালো, তবে এখানেও রাখা যায়) */
+[cmdk-overlay] {
+    position: fixed; inset: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+}
+[cmdk-dialog] {
+    position: fixed; top: 20%; left: 50%; transform: translateX(-50%);
+    z-index: 1001; max-width: 600px; width: 90%;
+    
+    background: var(--surface-glass) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass) !important;
+    border-radius: var(--border-radius-large) !important;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3) !important;
+    color: var(--text-primary) !important;
+}
+[cmdk-input] {
+    font-family: var(--font-body) !important;
+    background: transparent !important;
+    width: 100%;
+    border: none !important;
+    border-bottom: 1px solid var(--border-glass) !important;
+    color: var(--text-primary) !important;
+    font-size: 1.1rem;
+    padding: 24px !important;
+}
+[cmdk-input]::placeholder {
+    color: var(--text-secondary);
+}
+[cmdk-input]:focus { outline: none; border-bottom-color: var(--accent-primary) !important; }
+[cmdk-list] { max-height: 300px; overflow-y: auto; padding: 8px; }
+[cmdk-item] {
+    padding: 14px 16px; border-radius: 8px;
+    cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease;
+    color: var(--text-secondary);
+}
+[cmdk-item][aria-selected="true"] {
+    background: rgba(0, 242, 234, 0.15) !important;
+    color: var(--accent-primary) !important;
+}
+[cmdk-group-heading] {
+    color: var(--text-secondary); font-size: 0.8rem; padding: 12px 16px 4px;
+    text-transform: uppercase; font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.theme-toggle .theme-icon-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 10px 0px;
+    transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.theme-toggle .theme-icon {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font-size: 1.1rem;
+}
+
+/* যখন লাইট মোড (ডিফল্ট), তখন moon আইকনটি উপরে থাকবে, sun আইকনটি দেখা যাবে */
+body[data-theme="light"] .theme-toggle .theme-icon-wrapper {
+    transform: translateY(0);
+}
+
+/* যখন ডার্ক মোড, তখন wrapper-টি উপরে স্লাইড করবে, moon আইকনটি দেখা যাবে */
+body[data-theme="dark"] .theme-toggle .theme-icon-wrapper {
+    transform: translateY(-50%);
+}
+
+
+/* --- ৬. মোবাইল রেসপন্সিভ স্টাইল --- */
+@media (max-width: 992px) {
+    .main-nav { display: none; }
+    .header-controls .lang-toggle, .header-controls .theme-toggle { display: none; }
+    /* এই ক্লাসগুলো আপনার মোবাইল মেনু কম্পোনেন্টে ব্যবহৃত হবে */
+    .menu-toggle { display: block; }
+    .main-nav-mobile { display: flex; }
+}
+
+.newsletter-form input{
+    top: 22px;
+}
+
+/* =================================================================
+   Globals.css (v11.0 - The Unified Crystal Theme - Final Polish)
+   ================================================================= */
+
+/* --- ১. চূড়ান্ত ডিজাইন সিস্টেম --- 
+:root {
+  /* কালার প্যালেট 
+  --bg-primary: #0A0A14;
+  --bg-secondary: #141421;
+  --surface-glass: rgba(20, 20, 33, 0.5);
+  --border-glass: rgba(130, 130, 160, 0.2);
+  --text-primary: #E5E5FF;
+  --text-secondary: #9A9AB0;
+  --accent-primary: #00F0E0;
+  --accent-primary-rgb: 0, 240, 224;
+  --accent-secondary: #E040FB;
+  --accent-secondary-rgb: 224, 64, 251;
+  
+  /* স্ট্যাটাস কালার 
+  --status-success: #22c55e; --status-success-rgb: 34, 197, 94;
+  --status-warning: #f59e0b;
+  --status-error: #ef4444;
+  
+  /* শ্যাডো 
+  --shadow-glow: 0 0 15px rgba(0, 240, 224, 0.15);
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+  /* ফন্ট (layout.js থেকে) 
+  --font-heading: var(--font-heading-variable);
+  --font-body: var(--font-body-variable);
+  --font-mono: var(--font-mono-variable);
+
+  /* অন্যান্য 
+  --border-radius: 12px;
+  --border-radius-large: 16px;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* স্মুথ ট্রানজিশন */
+  
+  /* স্পেসিং সিস্টেম 
+  --spacing-sm: 8px; --spacing-md: 16px; --spacing-lg: 24px;
+  --spacing-xl: 40px; --spacing-xxl: 80px;
+}
+
+/* ... (বাকি গ্লোবাল স্টাইল, যেমন body, scrollbar, preloader অপরিবর্তিত) ... */
+
+/* --- সেকশনগুলোর জন্য চূড়ান্ত স্টাইল --- 
+.section-padding {
+    padding-top: var(--spacing-xxl);
+    padding-bottom: var(--spacing-xxl);
+}
+.section-container {
+  max-width: 1920px;
+  margin-left: auto; margin-right: auto;
+  padding: 0 var(--spacing-xl);
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+.section-title {
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  margin-bottom: var(--spacing-md);
+  letter-spacing: -0.5px;
+}
+.section-title .highlight {
+  color: var(--accent-primary);
+  text-shadow: 0 0 10px var(--accent-primary);
+}
+.section-description {
+  font-size: 1.125rem;
+  max-width: 700px;
+  margin-left: auto; margin-right: auto;
+}*/
+/* ... (মূল কাঠামো অপরিবর্তিত) ... */
+.main-header.scrolled {
+    background-color: var(--surface-glass);
+    backdrop-filter: blur(16px) saturate(180%);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+}
+.main-nav a::after {
+    transform-origin: center; /* কেন্দ্র থেকে অ্যানিমেশন হবে */
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.control-btn:hover {
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    background-color: rgba(var(--accent-primary-rgb), 0.1);
+    box-shadow: var(--shadow-glow);
+    transform: scale(1.1) rotate(-5deg) !important; /* হালকা ঘূর্ণন যোগ করা হলো */
+}

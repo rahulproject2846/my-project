@@ -1,0 +1,250 @@
+/* ===================================================================
+   LatestExchangesSection.css (v8.1 - Final Merged Version)
+   =================================================================== */
+
+/* --- ১. সেকশন এবং ইন্টিগ্রেটেড কন্টেইনার --- */
+.data-stream-container {
+    border-radius: 16px;
+    border: 1px solid var(--border-glass);
+    background: var(--surface-glass);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+/* --- ২. ইন্টিগ্রেটেড টিকার (Stream Header) --- */
+.stream-header {
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--border-glass);
+    white-space: nowrap;
+    overflow: hidden;
+    position: relative;
+}
+.stream-header::after { /* Scanline Effect */
+    content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(to right, transparent 0%, rgba(0, 242, 234, 0.08) 50%, transparent 100%);
+    animation: scanline 5s linear infinite;
+}
+@keyframes scanline { to { left: 150%; } }
+.ticker-content { display: inline-block; animation: ticker-scroll 80s linear infinite; }
+.ticker-item { display: inline-flex; align-items: baseline; gap: 8px; margin-right: 40px; }
+.ticker-symbol { color: var(--text-secondary); font-family: var(--font-mono); }
+.ticker-price { color: var(--text-primary); font-weight: 600; font-family: var(--font-mono); }
+.ticker-content:hover { animation-play-state: paused; }
+
+.stream-body { padding: 8px; }
+.loading-spinner { text-align: center; padding: 60px 0; }
+
+/* --- ৩. ডেস্কটপ টেবিল এবং Crystal Rows --- */
+.ant-table-wrapper { background: transparent !important; }
+.ant-table { background: transparent !important; }
+.ant-table-thead > tr > th {
+    background: transparent !important; border-bottom: 1px solid var(--border-glass) !important;
+    color: var(--text-secondary) !important; font-weight: 600; padding: 16px !important;
+    text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.8rem;
+}
+.ant-table-tbody > tr {
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    position: relative; /* For status aurora */
+}
+.crystal-row > td {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--border-glass) !important;
+    color: var(--text-primary) !important;
+    vertical-align: middle;
+    padding: 16px !important;  
+    transition: background-color 0.4s ease, transform 0.4s ease;
+}
+.crystal-row:last-child > td {
+    border-bottom: none !important;
+}
+
+/* --- ৪. স্ট্যাটাস এবং নতুন ট্রানজেকশন হাইলাইট --- */
+.crystal-row > td::before { /* Status-Aware Aurora Effect */
+    content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 4px;
+    background: var(--status-aurora, var(--accent-primary)); 
+    box-shadow: 0 0 15px 3px var(--status-aurora, var(--accent-primary));
+    opacity: 0; transform: scaleY(0); transition: all 0.4s ease;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+.crystal-row:hover > td::before { opacity: 0.8; transform: scaleY(1); }
+/*
+@keyframes pulse-glow {
+    0% { box-shadow: inset 0 0 0 0 rgba(0, 242, 234, 0); }
+    50% { box-shadow: inset 0 0 0 2px rgba(0, 242, 234, 0.7); }
+    100% { box-shadow: inset 0 0 0 0 rgba(0, 242, 234, 0); }
+}
+.new-row-highlight > td {
+    animation: pulse-glow 1.5s ease-out 2;
+}
+*/
+/* --- ৫. কাস্টম সেল এবং অন্যান্য স্টাইল --- */
+.user-cell { display: flex; align-items: center; gap: 10px; }
+.transaction-modal .ant-modal-content {
+   /* background: var(--bg-secondary) !important;*/
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 16px !important;
+}
+.transaction-modal .ant-modal-header, .transaction-modal .ant-modal-body, .transaction-modal .ant-modal-close { background: transparent !important; color: var(--text-primary) !important; }
+.transaction-modal .ant-modal-header { border-bottom: 1px solid var(--border-glass); }
+
+.stream-footer { padding: 24px; text-align: center; }
+.load-more-btn {
+    background: rgba(0, 242, 234, 0.1);
+    border: 1px solid var(--accent-primary);
+    color: var(--accent-primary);
+    transition: all 0.3s ease;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+.load-more-btn:hover {
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+    box-shadow: 0 0 15px var(--accent-primary);
+}
+
+
+/* ... (পূর্ববর্তী সকল CSS অপরিবর্তিত থাকবে) ... */
+
+
+/* --- ৬. নতুন এবং উন্নত ক্রিস্টাল মডাল --- */
+.transaction-modal .ant-modal-content {
+    padding: 0 !important; /* ডিফল্ট প্যাডিং সরিয়ে দেওয়া হচ্ছে */
+    background: var(--surface-glass) !important;
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3), 
+                inset 0 0 0 1.5px rgba(255, 255, 255, 0.08) !important;
+}
+.transaction-modal .ant-modal-body {
+    padding: 0 !important;
+}
+
+.modal-content-wrapper {
+    padding: 24px;
+}
+
+/* মডাল হেডার */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-glass);
+}
+.modal-header .ant-typography {
+    color: var(--text-primary) !important;
+    margin: 0 !important;
+    font-size: 1.25rem !important;
+}
+.modal-close-btn {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: none !important;
+    color: var(--text-secondary) !important;
+}
+.modal-close-btn:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: var(--text-primary) !important;
+}
+
+/* মডাল ডিটেইলস গ্রিড */
+.modal-details-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4px; /* প্রতিটি সারির মধ্যে হালকা গ্যাপ */
+}
+
+.modal-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 8px; /* আপনার অনুরোধ অনুযায়ী প্যাডিং বাড়ানো হলো */
+    border-bottom: 1px dashed var(--border-glass); /* আপনার অনুরোধ অনুযায়ী ড্যাশড বর্ডার */
+    transition: background-color 0.3s ease;
+}
+.modal-detail-row:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+.modal-detail-row:last-child {
+    border-bottom: none; /* শেষ আইটেমের নিচে বর্ডার থাকবে না */
+}
+
+/* টেক্সট স্টাইলিং */
+.modal-detail-row .ant-typography {
+    font-size: 1rem;
+}
+.modal-detail-row .ant-typography-secondary {
+    color: var(--text-secondary) !important;
+}
+.modal-detail-row .ant-typography strong, 
+.modal-detail-row .ant-tag {
+    font-weight: 600;
+    font-family: var(--font-mono);
+}
+.modal-detail-row .ant-typography-copy {
+    color: var(--text-secondary);
+}
+.modal-detail-row .ant-typography-copy:hover {
+    color: var(--accent-primary);
+}
+
+/* --- ৬. মোবাইল "Crystal Card" ভিউ --- */
+@media (max-width: 768px) {
+    .stream-header { padding: 8px 12px; }
+    .stream-body { padding: 16px; }
+    .data-stream-container .ant-table-wrapper { padding: 0 !important; }
+    .data-stream-container .ant-table-thead { display: none; }
+    .data-stream-container .ant-table-tbody { display: block; }
+    .data-stream-container .ant-table-tbody > tr {
+        display: block;
+        margin-bottom: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-glass);
+        border-radius: 12px;
+        padding: 16px;
+        transition: all 0.3s ease;
+    }
+    .data-stream-container .ant-table-tbody > tr > td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0 !important;
+        border-bottom: 1px dashed var(--border-glass) !important;
+    }
+    .data-stream-container .ant-table-tbody > tr > td:last-child {
+        border-bottom: none !important;
+    }
+    .data-stream-container .ant-table-tbody > tr > td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--text-secondary);
+    }
+    .mobile-row-crystal.new-row-highlight {
+        animation: pulse-glow 1.5s ease-out 2;
+    }
+    .accordion-header {
+        display: flex; justify-content: space-between; align-items: center;
+    }
+}
+
+/* ... (মূল কাঠামো অপরিবর্তিত) ... */
+.crystal-row:hover > td {
+    background-color: rgba(var(--accent-primary-rgb), 0.05) !important;
+    transform: scale(1.02); /* হালকা Lift-up ইফেক্ট */
+}
+@keyframes pulse-wglow {
+    0% { box-shado: inset 0 0 0 0 rgba(var(--accent-primary-rgb), 0); }
+    50% { box-shadow: inset 0 0 0 2px rgba(var(--accent-primary-rgb), 0.7); }
+    100% { box-shadow: inset 0 0 0 4px rgba(var(--accent-primary-rgb), 0); }
+}
+.new-row-highlight > td {
+    animation: pulse-glow 1.8s ease-out 1;
+}

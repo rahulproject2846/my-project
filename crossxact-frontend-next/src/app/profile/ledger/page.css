@@ -1,0 +1,86 @@
+/* =================================================================
+   Transaction Ledger Page CSS (The Crystal Terminal)
+   ================================================================= */
+
+/* --- মূল কন্টেইনার এবং কন্ট্রোল --- */
+.ledger-table-container-v2 {
+    background: var(--surface-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.table-header-controls-v2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+.table-header-controls-v2 .ant-input-search,
+.table-header-controls-v2 .ant-picker {
+    background: rgba(var(--text-primary-rgb), 0.05) !important;
+    border-color: var(--border-glass) !important;
+    border-radius: 8px;
+}
+.table-header-controls-v2 .ant-input,
+.table-header-controls-v2 .ant-picker-input > input {
+     background: transparent !important;
+     color: var(--text-secondary);
+}
+.table-header-controls-v2 .ant-picker-range-separator,
+.table-header-controls-v2 .ant-picker-suffix {
+    color: var(--text-secondary);
+}
+
+/* --- টেবিল --- */
+.ledger-table-container-v2 .ant-table { background: transparent; }
+.ledger-table-container-v2 .ant-table-thead > tr > th {
+    background: transparent !important;
+    border-bottom: 1px solid var(--border-glass) !important;
+    color: var(--text-secondary) !important;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+.ledger-table-container-v2 .ant-table-tbody > tr > td {
+    border-bottom: 1px solid var(--border-glass) !important;
+}
+.ledger-table-container-v2 .ant-table-tbody > tr.ant-table-row:hover > td {
+    background: rgba(var(--accent-primary-rgb), 0.05) !important;
+}
+
+/* কাস্টম সেল */
+.transaction-cell-v2 { display: flex; align-items: center; gap: 12px; }
+.transaction-id { display: block; font-size: 0.8rem; font-family: var(--font-mono); }
+.status-tag-v2 {
+    border-radius: 12px;
+    font-weight: 600;
+    background-color: transparent !important;
+    border-width: 1px;
+    border-style: solid;
+}
+.details-button.ant-btn-link {
+    color: var(--accent-primary);
+    font-weight: 600;
+}
+
+/* --- মডাল --- */
+.transaction-details-modal-v2 .ant-modal-content {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+}
+.transaction-details-modal-v2 .ant-modal-header {
+    background: var(--surface-glass);
+    border-bottom-color: var(--border-glass);
+}
+.transaction-details-modal-v2 .ant-modal-title {
+    color: var(--text-primary);
+}
+.modal-details-content { display: flex; flex-direction: column; gap: 16px; }
+.modal-details-content .detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--border-glass);
+}
+.modal-details-content .detail-row:last-child { border-bottom: none; }

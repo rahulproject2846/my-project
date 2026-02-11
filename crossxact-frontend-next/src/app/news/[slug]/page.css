@@ -1,0 +1,99 @@
+/* =================================================================
+   Blog Details Page CSS (The Crystal Manuscript)
+   ================================================================= */
+
+/* --- ১. হিরো সেকশন --- */
+.details-hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 60vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, var(--bg-primary) 0%, rgba(var(--bg-primary-rgb), 0.7) 100%);
+}
+.hero-content {
+    position: relative; z-index: 2;
+    padding: 40px;
+    background: var(--surface-glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    max-width: 800px;
+}
+.hero-category-tag {
+    background: var(--accent-primary) !important;
+    color: var(--bg-primary) !important;
+    font-weight: 600;
+    border: none !important;
+    margin-bottom: 16px;
+}
+.hero-title {
+    color: var(--text-primary) !important;
+    font-size: clamp(2rem, 5vw, 3.5rem) !important;
+    margin-bottom: 24px !important;
+}
+.hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+.meta-item { display: flex; align-items: center; gap: 8px; }
+
+/* --- ২. প্রবন্ধ লেআউট এবং কন্টেন্ট প্যানেল --- */
+.article-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: -80px; /* হিরো সেকশনের উপর সামান্য তুলে আনা */
+}
+.crystal-manuscript-panel {
+    grid-column: 1; /* ocupa todo o espaço */
+    background: var(--surface-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    padding: clamp(24px, 5vw, 64px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* প্রবন্ধের ভেতরের স্টাইল */
+.article-content {
+    max-width: 75ch; /* পাঠযোগ্যতার জন্য সর্বোচ্চ প্রস্থ */
+    margin: 0 auto;
+}
+.article-content h2, .article-content h3 {
+    color: var(--text-primary);
+    margin: 40px 0 20px;
+}
+.article-content p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+.article-content a {
+    color: var(--accent-primary);
+    text-decoration: underline;
+}
+.article-content blockquote {
+    border-left: 4px solid var(--accent-primary);
+    padding-left: 24px;
+    margin: 32px 0;
+    font-style: italic;
+    color: var(--text-primary);
+}
+/* ... ul, ol, code এর জন্য আরও স্টাইল যোগ করা যেতে পারে ... */
+
+/* --- ৩. সম্পর্কিত পোস্ট (ব্লগ পেজ থেকে পুনঃব্যবহার) --- */
+.related-posts-section { margin-top: var(--spacing-xxl); }
+.related-posts-grid { /* ... */ }
+.related-post-card { /* ... */ }
